@@ -159,9 +159,17 @@ const AREAS={
  prison:[495,826,'Hamlet Correctional'],
  hamletW:[457,856,'Oeste de Hamlet'],
  southwind:[293,1053,'Southwind'],
- bridge:[474,1053,'Ponte da rodovia 1A'],
- keylento:[552,952,'Key Lento',470,1050],
- casa:[528,1010,'Casa do Jason (Key Lento)'],
+ bridge:[556,961,'Ponte da rodovia 1A (Shoeless Keys)'],
+ keylento:[543,978,'Key Lento (centro)'],
+ klmarina:[550,966,'Marina do Brian (norte de Key Lento)'],
+ klartist:[535,990,'Vila dos artistas (Key Lento)'],
+ klrusty:[527,1001,'The Rusty Anchor (Key Lento)'],
+ klkenton:[512,1014,'Loja do Kenton (Key Lento)'],
+ klmandy:[505,1021,'Casa da Mandy (Key Lento)'],
+ klsouth:[492,1033,'Sul de Key Lento'],
+ kldonnie:[482,1042,'Trailer do Donnie (sul de Key Lento)'],
+ klwest:[528,983,'Gambit Bay (margem de Key Lento)'],
+ casa:[518,1007,'Casa do Jason (Key Lento)'],
  watson:[388,866,'Watson Bay'],
  gambit:[505,966,'Gambit Bay'],
  keysW:[197,1021,'Riquezas Keys'],
@@ -176,21 +184,21 @@ const RAW=[
 ['c1m1',1,'m','Prólogo','Prologue','Lucia','prison','Conversa com a orientadora da prisão.'],
 ['c1m2',1,'m','Tá nervoso? Vai pescar','Gone Fishing','Jason e Donnie','bridge','Contrabando. ⚠ Pegar o dinheiro do trailer.'],
 ['c1m3',1,'m','Preparativos','Gear Up','Jason','keylento',"Comprar a arma longa na Chuck's Tackle and Shot."],
-['c1m4',1,'m','Só um arranhão','Just a Scratch','Jason','keylento','Consertar e pintar o Ganado na oficina do Joey (Coastal Auto Care).'],
-['c1m5',1,'m','Pendência química','Lab Fees','Jason','keylento','Cobrar o aluguel do Brian na Moonstone Boutique.'],
+['c1m4',1,'m','Só um arranhão','Just a Scratch','Jason','klsouth','Consertar e pintar o Ganado na oficina do Joey (Coastal Auto Care).'],
+['c1m5',1,'m','Pendência química','Lab Fees','Jason','klartist','Cobrar o aluguel do Brian na Moonstone Boutique.'],
 ['c1m6',1,'m','Atenção indesejada','Unwanted Attention','Jason','bridge','Conhecer o Cal; roubar o Phoenix do pátio da polícia para o Brian.'],
-['c1m7',1,'m','Vê se desencana','Pipework','Jason (Mandy)','keylento','⚠ Pegar os charutos Macizo antes de sair do quintal da Mandy.'],
-['c1m8',1,'m','Ei, Arnold!','Hey Arnold!','Jason','keylento','Brian no Crastenburg Hotel, com escolha sobre o Arnold.'],
-['c1m9',1,'m','Island Dreams','Island Dreams','Jason','keylento','Mergulho com o caçador de tesouro Kenton.'],
+['c1m7',1,'m','Vê se desencana','Pipework','Jason (Mandy)','klmandy','⚠ Pegar os charutos Macizo antes de sair do quintal da Mandy.'],
+['c1m8',1,'m','Ei, Arnold!','Hey Arnold!','Jason','klsouth','Brian no Crastenburg Hotel (sul de Key Lento), com escolha sobre o Arnold.'],
+['c1m9',1,'m','Island Dreams','Island Dreams','Jason','klkenton','Mergulho com o caçador de tesouro Kenton.'],
 ['c1m10',1,'m','Feng Shui','Feng Shui','Jason (Cal)','casa','Arrumar a casa para a Lucia.'],
 ['c1m11',1,'m','De volta pra casa','Coming Home','Jason','prison','Buscar a Lucia na Hamlet Correctional. Antes: recados da Lucia e reformas.'],
 ['c1m12',1,'m','BuckMe','Buck Me','Jason e Lucia','keylento','Abrir a conta BuckMe no Fleeca.'],
 ['c1m13',1,'m','A missão do pacote de Donnie','Clean Up After Donnie','Jason','hamletW','Achar o pacote perto do ponto de pesca em Hamlet.'],
-['c1m14',1,'m','Caindo na real','Down to Earth','Jason e Lucia','keylento','Contrabando de hidroavião.'],
+['c1m14',1,'m','Caindo na real','Down to Earth','Jason e Lucia','klmarina','Contrabando de hidroavião.'],
 ['c1m15',1,'m','Tempo bom','Clear Skies','Jason','southwind','Começa na Sherwin Boatworks. Termina com os motoqueiros.'],
 ['c1m16',1,'m','Curtindo a liberdade','Day Release','Jason e Lucia','keylento','Noite em Vice City com Mattia e Kat. ⚠ Óculos do iate.'],
-['c1m17',1,'m','Foi pro brejo','Swamped','Jason','keylento','Brian leva o Jason aos Kingfishers.'],
-['c1m18',1,'m','Don sumiu','Don Gone','Jason','keylento','Limpar o trailer do Donnie. ⚠ Óculos e H&L .38.'],
+['c1m17',1,'m','Foi pro brejo','Swamped','Jason','klmarina','Brian leva o Jason aos Kingfishers.'],
+['c1m18',1,'m','Don sumiu','Don Gone','Jason','kldonnie','Limpar o trailer do Donnie. ⚠ Óculos e H&L .38.'],
 ['c1m19',1,'m','Recalibrando','Recalibration','Jason (Cal)','casa','Pescaria e jantar com o Cal e a Lucia.'],
 ['c1m20',1,'m','Armadilha de turista','Tourist Trap','Jason e Lucia','keylento','⛔ PONTO SEM VOLTA. Faça a lista de perdíveis antes.'],
 ['c1m21',1,'m','Nossa casa, nossa vida','Home Sweet Home','Lucia','casa','A Lucia foge de Key Lento. ⚠ Jaqueta do Andy.'],
@@ -206,22 +214,22 @@ const RAW=[
 ['c1s9',1,'s','Pegue o Rum da Shirley','Get Shirley\'s Rum','Jason','casa','Vizinha Shirley. Antes de Armadilha de turista.'],
 ['c1s10',1,'s','Roube a Scooter','Steal the Scooter','Jason','casa','Shirley. Antes de Armadilha de turista.'],
 ['c1s11',1,'s','Drogas perdidas do Donnie','Donnie\'s Lost Drugs','Jason','watson','Mergulho, depois de Caindo na real.'],
-['c1s12',1,'s','Desafio do Cal','Cal\'s Challenge','Jason','gambit','Peixe-papagaio acima de 2 lb (círculo roxo). Troféu Baited My Tackle.'],
+['c1s12',1,'s','Desafio do Cal','Cal\'s Challenge','Jason','klwest','Peixe-papagaio acima de 2 lb (círculo roxo). Troféu Baited My Tackle.'],
 ['c1s13',1,'s','Bazar de garagem','Garage Sale','Jason','casa','Atividade só do cap. 1.'],
 ['c1s14',1,'s','Reformas da casa','Home Repairs','Jason','casa','Degraus, telhado, muro e corrimão.'],
 ['c1s15',1,'s','Treino na varanda','Porch Workout','Jason','casa','Agachamento, terra e supino; saco de pancada; pia Freshen Up.'],
 ['c1s16',1,'s','Pesca no píer','Fishing','Jason','casa','Vara no píer atrás da casa. Modo Foco L3+R3.'],
 ['c1s17',1,'s','Basquete no quintal','Backyard Hoops','Jason','casa','Atividade.'],
-['c1s18',1,'s','Mergulho de resgate do Kenton','Kenton Salvage','Jason','keysW','Pontos de mergulho em volta de Key Lento.'],
-['c1p1',1,'p','Dinheiro do trailer','Trailer Cash','Jason','bridge','Durante Tá nervoso? Vai pescar.'],
-['c1p2',1,'p','Charutos Macizo','Macizo Cigars','Jason','keylento','No quintal da Mandy, logo após Vê se desencana.'],
+['c1s18',1,'s','Mergulho de resgate do Kenton','Kenton Salvage','Jason','klkenton','Pontos de mergulho em volta de Key Lento.'],
+['c1p1',1,'p','Dinheiro do trailer','Trailer Cash','Jason','kldonnie','Durante Tá nervoso? Vai pescar.'],
+['c1p2',1,'p','Charutos Macizo','Macizo Cigars','Jason','klmandy','No quintal da Mandy, logo após Vê se desencana.'],
 ['c1p3',1,'p','Revistas da casa do Jason (5)','Magazines','Jason','casa','Quarto, sala, galpão e varanda. Antes de Armadilha de turista.'],
 ['c1p4',1,'p','Meditação na varanda','Balcony Meditation','Jason e Lucia','casa','Depois de Caindo na real; só no cap. 1.'],
 ['c1p5',1,'p','Óculos do iate','Lucia\'s Sunglasses','Lucia','yacht','Em Curtindo a liberdade: casal na grade do deck do meio.'],
 ['c1p6',1,'p','Buscar Lucia na saída do trabalho','Clock Out','Jason','keylento','Depois de Curtindo a liberdade, antes das 16h.'],
-['c1p7',1,'p','Ring the Bell!','Ring the Bell!','Jason','keylento','Rusty Anchor. Antes de Foi pro brejo.'],
-['c1p8',1,'p','Vender ao Donnie','Sell to Donnie','Jason','keylento','Antes de Foi pro brejo.'],
-['c1p9',1,'p','Óculos no banheiro + H&L .38','Don Gone loot','Jason','keylento','Em Don sumiu: abrir o porta-malas antes de destruir o carro.'],
+['c1p7',1,'p','Ring the Bell!','Ring the Bell!','Jason','klrusty','Rusty Anchor. Antes de Foi pro brejo.'],
+['c1p8',1,'p','Vender ao Donnie','Sell to Donnie','Jason','kldonnie','Antes de Foi pro brejo.'],
+['c1p9',1,'p','Óculos no banheiro + H&L .38','Don Gone loot','Jason','kldonnie','Em Don sumiu: abrir o porta-malas antes de destruir o carro.'],
 ['c1p10',1,'p','Jaqueta do Andy','Andy\'s Jacket','Lucia','casa','Em Nossa casa, nossa vida.'],
 ['c1p11',1,'p','Diálogo do jet ski','Jet Ski Dialogue','Lucia','prison','No prólogo, fugir pela água no Seashark: muda a conversa na prisão.'],
 // ===== CAPÍTULO 2 =====
@@ -358,13 +366,15 @@ const RAW=[
 ['x1',0,'p','Voz da criança no canavial','Cane field voice','Lucia','cana','Sozinha, 0h–4h do jogo, ao norte de Belville (entre Ambrosia e Waning Sands).'],
 ['x2',0,'p','2ª fala da criança','Cane field voice 2','Lucia','cana','Voltar 3 a 4 dias depois no jogo.']
 ];
+// Posição de cada pino (unidades do mapa), sempre em terra e sem sobrepor no mesmo capítulo
+const POS={"x1":[549.5,431.5],"x2":[545.9,436.3],"c1m1":[464.5,795.5],"c1m2":[525.5,930.5],"c1m3":[512.5,947.5],"c1m4":[461.5,1002.5],"c1m5":[504.5,959.5],"c1m6":[525.6,924.5],"c1m7":[474.5,990.5],"c1m8":[457.9,1007.3],"c1m9":[481.5,983.5],"c1m10":[487.5,976.5],"c1m11":[460.9,800.3],"c1m12":[508.9,952.3],"c1m13":[425.3,825.7],"c1m14":[521.0,937.4],"c1m15":[262.5,1022.5],"c1m16":[506.5,947.0],"c1m17":[515.9,936.0],"c1m18":[451.5,1011.5],"c1m19":[481.6,977.5],"c1m20":[509.7,942.2],"c1m21":[484.7,971.2],"c1m22":[614.5,614.5],"c1p1":[447.9,1016.3],"c1p2":[470.9,995.3],"c1p3":[490.5,971.3],"c1p4":[493.5,976.2],"c1p5":[797.5,639.5],"c1p6":[515.5,942.3],"c1p7":[496.5,970.5],"c1p8":[457.4,1012.7],"c1p9":[453.6,1017.1],"c1p10":[490.9,981.4],"c1p11":[458.5,795.0],"c1s1":[518.5,947.2],"c1s2":[515.9,952.4],"c1s3":[513.1,957.1],"c1s4":[510.8,936.8],"c1s5":[503.2,953.1],"c1s6":[502.7,942.9],"c1s7":[519.8,957.1],"c1s8":[486.7,984.9],"c1s9":[487.3,965.7],"c1s10":[498.0,978.9],"c1s11":[357.5,835.5],"c1s12":[497.6,954.9],"c1s13":[493.1,965.9],"c1s14":[492.2,987.6],"c1s15":[476.2,980.4],"c1s16":[483.1,988.9],"c1s17":[501.5,973.3],"c1s18":[473.3,985.3],"c2m1":[256.5,425.5],"c2m2":[252.9,430.3],"c2m3":[250.5,425.0],"c2m4":[253.7,420.2],"c2m5":[243.5,408.5],"c2m6":[239.9,413.3],"c2m7":[214.3,436.7],"c2m8":[259.5,420.3],"c2m9":[262.5,425.2],"c2m10":[237.5,408.0],"c2m11":[259.9,430.4],"c2p1":[257.1,435.1],"c2p2":[254.8,414.8],"c2p3":[264.4,418.1],"c2p4":[267.0,427.9],"c2p5":[247.2,431.1],"c2p6":[246.7,420.9],"c2p7":[231.5,397.5],"c2p8":[210.3,433.1],"c2p9":[260.7,414.3],"c2s1":[403.5,362.5],"c2s2":[399.9,367.3],"c2s3":[240.7,403.2],"c2s4":[246.5,403.3],"c2s5":[249.5,408.2],"c2s6":[261.5,451.5],"c2s7":[394.5,431.5],"c2s8":[591.5,415.5],"c2s9":[264.9,434.1],"c3m1":[517.5,559.5],"c3m2":[597.5,581.5],"c3m3":[616.5,551.5],"c3m4":[612.9,556.3],"c3m5":[568.5,757.5],"c3m6":[468.5,814.5],"c3m7":[528.5,635.5],"c3m8":[524.9,640.3],"c3m9":[522.5,635.0],"c3m10":[593.9,586.3],"c3m11":[591.5,581.0],"c3m12":[664.5,626.5],"c3m13":[610.5,551.0],"c3m14":[580.5,541.5],"c3m15":[594.7,576.2],"c3m16":[745.5,613.5],"c3m17":[576.5,702.5],"c3m18":[513.9,564.3],"c3m19":[600.5,576.3],"c3m20":[464.9,819.3],"c3m21":[357.5,835.5],"c3m22":[621.5,524.5],"c3m23":[603.5,581.2],"c3m24":[617.9,529.3],"c3m25":[613.7,546.2],"c3m26":[615.5,524.0],"c3p1":[525.7,630.2],"c3p2":[600.9,586.4],"c3p3":[598.1,591.1],"c3p4":[622.2,549.8],"c3p5":[353.9,840.3],"c3p6":[618.7,519.2],"c3p7":[614.8,540.8],"c3p8":[613.0,561.7],"c3p9":[747.5,517.5],"c3p10":[743.9,522.3],"c3p11":[624.5,519.3],"c3s1":[531.5,630.3],"c3s2":[556.5,471.5],"c3s3":[591.5,415.5],"c3s4":[534.5,635.2],"c3s5":[741.9,618.3],"c3s6":[563.5,626.5],"c3s7":[635.5,725.5],"c4m1":[616.5,551.5],"c4m2":[468.5,814.5],"c4m3":[747.5,517.5],"c4m4":[601.5,628.5],"c4m5":[489.5,659.5],"c4m6":[597.5,581.5],"c4m7":[576.5,702.5],"c4m8":[621.5,524.5],"c4m9":[617.9,529.3],"c4m10":[743.9,522.3],"c4m11":[741.5,517.0],"c4m12":[745.5,613.5],"c4m13":[615.5,524.0],"c4m14":[485.9,664.3],"c4m15":[686.5,739.5],"c4m16":[593.9,586.3],"c4m17":[547.5,659.5],"c4m18":[528.5,635.5],"c4m19":[741.9,618.3],"c4m20":[591.5,581.0],"c4m21":[744.7,512.2],"c4m22":[483.5,659.0],"c4m23":[750.5,512.3],"c4m24":[618.7,519.2],"c4m25":[753.5,517.2],"c4m26":[580.5,541.5],"c4p1":[562.5,251.5],"c4p2":[558.9,256.3],"c4p3":[531.5,770.5],"c4p4":[424.5,609.5],"c4p5":[576.9,546.3],"c4p6":[556.5,251.0],"c4p7":[574.5,541.0],"c4p8":[750.9,522.4],"c4p9":[597.9,633.3],"c4s1":[739.5,613.0],"c4s2":[420.9,614.3],"c4s3":[589.5,489.5],"c4s4":[665.5,483.5],"c4s5":[612.9,556.3],"c4s6":[595.5,628.0],"c5m1":[601.5,628.5],"c5m2":[597.9,633.3],"c5m3":[686.5,739.5],"c5m4":[682.9,744.3],"c5m5":[625.5,699.5],"c5m6":[595.5,628.0],"c5m7":[512.5,947.5],"c5p1":[598.7,623.2],"c5p2":[604.5,623.3],"c5s1":[419.5,529.5],"c5s2":[499.5,287.5],"c5s3":[486.5,111.5]};
 </script>
 <script>
 {
 const CH=[[1,'Just Like Paradise'],[2,'Paradise Lost'],[3,'Tits Ass Drug Money'],[4,'Vice City, Baby'],[5,'Top of the World, Ma']];
 const CAT=[['m','Missões principais','#ffd65c'],['s','Missões secundárias','#7fc0ff'],['p','Perdíveis','#ff9cbb']];
 const COL={m:'#ffd65c',s:'#7fc0ff',p:'#ff9cbb'},TN={m:'Missão principal',s:'Secundária / atividade',p:'Perdível'};
-const MW=839,MH=1169.5,OFF=30.5;for(const k in AREAS){const A=AREAS[k];A[0]-=OFF;A[1]-=OFF;if(A.length>3){A[3]-=OFF;A[4]-=OFF}}
+const MW=839,MH=1169.5,OFF=30.5;for(const k in AREAS){const A=AREAS[k];A[0]-=OFF;A[1]-=OFF}
 const ITEMS=RAW.map(r=>({id:r[0],ch:r[1],t:r[2],name:r[3],en:r[4],who:r[5],area:r[6],note:r[7]}));
 const BY={};ITEMS.forEach(i=>BY[i.id]=i);
 for(const c of [1,2,3,4,5])for(const t of 'msp'){let n=0;ITEMS.filter(i=>i.ch===c&&i.t===t).forEach(i=>i.n=++n)}
@@ -380,8 +390,7 @@ const svg=$('map'),world=$('world'),pinsG=$('pins'),box=$('mapbox');
 let W=0,H=0;const v={s:.3,tx:0,ty:0};
 const chItems=()=>ITEMS.filter(i=>i.ch===st.ch||i.ch===0);
 let P={};
-function pos(){const by={};P={};for(const i of chItems())(by[i.area]=by[i.area]||[]).push(i);
- for(const a in by){const [x,y,,x2,y2]=AREAS[a],L=by[a].sort((p,q)=>'mps'.indexOf(p.t)-'mps'.indexOf(q.t)||p.n-q.n);if(x2!=null){const m=L.length;L.forEach((i,k)=>{const f=m>1?k/(m-1):.5,sd=(k%3-1)*9;P[i.id]=[x+(x2-x)*f+sd*.77,y+(y2-y)*f+sd*.64]});continue}L.forEach((i,k)=>{const ang=k*2.39996,r=k?8*Math.sqrt(k):0;P[i.id]=[x+r*Math.cos(ang),y+r*Math.sin(ang)]})}}
+function pos(){P={};for(const i of chItems())P[i.id]=POS[i.id]||[AREAS[i.area][0],AREAS[i.area][1]]}
 const minS=()=>Math.min(W/MW,H/MH)*.85;
 function clamp(){v.s=Math.max(minS(),Math.min(9,v.s));const mw=MW*v.s,mh=MH*v.s,m=80;v.tx=Math.min(W-m,Math.max(m-mw,v.tx));v.ty=Math.min(H-m,Math.max(m-mh,v.ty))}
 function apply(){clamp();world.setAttribute('transform',`translate(${v.tx} ${v.ty}) scale(${v.s})`);
