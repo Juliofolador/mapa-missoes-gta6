@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Mapa de missões GTA VI</title>
+<meta name="claude:search" content="Mapa interativo de Leonida com as missões de GTA VI, no estilo de mapa de colecionáveis: painel lateral preto com os cinco capítulos, contador de feitas, botões Esconder tudo e Mostrar tudo e listas de missões principais, secundárias e perdíveis. Marcadores em gota amarelos, azuis e rosa; tocar numa missão feita a tira do mapa. Zoom com pinça e progresso salvo.">
+<meta name="theme-color" content="#0d0d0d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One+SC&family=Oswald:wght@500;600&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--p:#0d0d0d;--p2:#1b1b1b;--line:#3a3a3a;--tx:#f2f2f2;--mut:#a8a8a8;
+--main:#ffd65c;--side:#7fc0ff;--miss:#ff9cbb;--sea:#01aaca}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:#000;color:var(--tx);font:16px/1.4 Nunito,system-ui,sans-serif;overflow:hidden}
+#app{height:100dvh;display:flex;position:relative;margin:0 auto}
+@media(max-width:899px){#app{max-width:min(100vw,calc(100dvh*9/16 + 1px))}}
+aside{width:340px;flex:none;background:var(--p);display:flex;flex-direction:column;border-right:2px solid #000;z-index:8;padding-top:env(safe-area-inset-top)}
+@media(max-width:899px){aside{position:absolute;inset:0 auto 0 0;width:88%;max-width:360px;transform:translateX(-102%);transition:transform .25s;box-shadow:8px 0 30px #000a}aside.open{transform:none}}
+.box{margin:10px;border:2px solid #fff;border-radius:4px;outline:2px solid #fff;outline-offset:-7px;padding:12px 12px 10px;text-align:center;position:relative}
+.box h1{font:24px/1 'Bowlby One SC',Impact,sans-serif;margin:0 0 6px;letter-spacing:.5px}
+.box .st{font:600 13px Oswald,sans-serif;text-transform:uppercase;letter-spacing:.4px;color:#ddd}
+.x{position:absolute;top:-2px;left:-2px;width:34px;height:34px;border:0;background:#fff;color:#000;font:800 20px/1 Nunito;cursor:pointer;display:none}
+@media(max-width:899px){.x{display:block}}
+.chs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:0 10px 8px}
+.chs button{min-height:42px;border:1px solid var(--line);background:var(--p2);color:var(--tx);font:600 15px Oswald,sans-serif;cursor:pointer;border-radius:3px}
+.chs button[aria-selected=true]{background:#fff;color:#000;border-color:#fff}
+.sub{font-size:13px;color:var(--mut);text-align:center;margin:0 10px 8px;font-weight:700}
+.search{display:flex;align-items:center;gap:8px;margin:0 10px 8px;background:var(--p2);border:1px solid var(--line);border-radius:4px;padding:0 10px}
+.search input{flex:1;background:none;border:0;color:var(--tx);font:16px Nunito;min-height:40px;outline:none}
+.bar{height:5px;background:#333;margin:0 10px 10px;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--main),var(--miss));width:0;transition:width .3s}
+.hs{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.hs button{background:none;border:0;color:#fff;font:600 15px Oswald,sans-serif;text-transform:uppercase;letter-spacing:.6px;min-height:46px;cursor:pointer}
+.hs button:first-child{border-right:1px solid var(--line)}
+.hs button:active{background:#222}
+#cats{flex:1;overflow-y:auto;padding-bottom:12px}
+.cat{border-bottom:1px solid #222}
+.ch{display:flex;align-items:center;gap:10px;padding:0 10px 0 12px;min-height:50px;cursor:pointer}
+.ch .ic{width:26px;height:30px;flex:none}
+.ch .nm{flex:1;font:600 17px Oswald,sans-serif;letter-spacing:.3px}
+.ch .ct{font-size:13px;color:var(--mut);font-weight:800}
+.ch.off .nm,.ch.off .ic{opacity:.35}.ch.off .nm{text-decoration:line-through}
+.eye,.chev{width:34px;height:34px;border-radius:50%;border:0;background:#fff;color:#000;display:grid;place-items:center;cursor:pointer;flex:none}
+.eye{background:none;color:#fff;border:1px solid var(--line)}
+.chev svg{transition:transform .2s}.cat.exp .chev svg{transform:rotate(180deg)}
+.items{display:none;background:#141414}.cat.exp .items{display:block}
+.it{display:flex;align-items:center;gap:10px;padding:7px 10px 7px 14px;min-height:44px;border-top:1px solid #222;cursor:pointer}
+.it .n{width:24px;height:24px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:12px;font-weight:800;color:#111}
+.it .t{flex:1;font-size:14px;line-height:1.2}.it .t small{display:block;color:var(--mut);font-size:12px}
+.it.ok .t{text-decoration:line-through;color:#777}
+.it input{width:22px;height:22px;accent-color:#fff;flex:none}
+.opts{padding:10px 12px;font-size:14px;color:#ddd;display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line)}
+.opts label{display:flex;align-items:center;gap:8px;min-height:32px}.opts input{width:20px;height:20px;accent-color:#fff}
+.hint{margin:0 10px 10px;padding:10px 12px;background:#2a2a2a;font-size:13px;color:#ddd;border-radius:4px}
+main{flex:1;position:relative;overflow:hidden;background:var(--sea);touch-action:none;user-select:none;-webkit-user-select:none}
+#map{position:absolute;inset:0;width:100%;height:100%;display:block}
+#map.old image{filter:sepia(.75) saturate(.55) brightness(1.08) contrast(.92)}
+.pin{cursor:pointer}
+.top{position:absolute;top:calc(8px + env(safe-area-inset-top));left:8px;right:8px;display:flex;gap:6px;align-items:center;pointer-events:none}
+.top>*{pointer-events:auto}
+.menu{height:44px;border:0;border-radius:4px;background:var(--p);color:#fff;font:600 15px Oswald,sans-serif;text-transform:uppercase;padding:0 12px;display:flex;gap:8px;align-items:center;cursor:pointer;box-shadow:0 2px 10px #0006}
+.tabs{display:flex;gap:4px;background:var(--p);padding:4px;border-radius:4px;box-shadow:0 2px 10px #0006}
+.tabs button{width:36px;height:36px;border:0;border-radius:3px;background:none;color:#fff;font:600 16px Oswald,sans-serif;cursor:pointer}
+.tabs button[aria-selected=true]{background:#fff;color:#000}
+@media(min-width:900px){.menu,.tabs{display:none}}
+.ctrl{position:absolute;right:10px;bottom:calc(12px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:6px}
+.ctrl button{width:44px;height:44px;border:0;border-radius:4px;background:var(--p);color:#fff;font:800 22px/1 Nunito;cursor:pointer;box-shadow:0 2px 10px #0006}
+.tip{position:absolute;pointer-events:none;background:var(--p);color:#fff;font:600 14px Oswald,sans-serif;letter-spacing:.3px;padding:6px 10px;border-radius:3px;white-space:nowrap;transform:translate(-50%,-100%);display:none;z-index:4;box-shadow:0 2px 8px #0008}
+.card{position:absolute;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:440px;background:linear-gradient(90deg,#0d0d0df2,#1d1d1df2);border:1px solid #444;border-radius:4px;padding:14px 14px 12px;z-index:5;transform:translateY(130%);transition:transform .22s;box-shadow:0 6px 30px #000a}
+.card.open{transform:none}
+.card .row1{display:flex;gap:12px;align-items:flex-start}
+.card h2{font:20px/1.1 'Bowlby One SC',Impact,sans-serif;margin:0}
+.card .en{color:var(--mut);font-size:13px;margin:2px 0 6px}
+.card p{margin:3px 0;font-size:14px}.card b{color:#fff}
+.tag{font:600 12px Oswald,sans-serif;text-transform:uppercase;letter-spacing:.5px}
+.acts{display:flex;gap:8px;margin-top:10px}
+.acts button{flex:1;min-height:46px;border:0;border-radius:3px;font:600 16px Oswald,sans-serif;text-transform:uppercase;letter-spacing:.5px;cursor:pointer}
+.acts .ok{background:#fff;color:#000}.acts .no{background:#333;color:#fff;flex:0 0 100px}
+.toast{position:absolute;left:50%;top:calc(62px + env(safe-area-inset-top));transform:translate(-50%,-14px);opacity:0;transition:.22s;background:var(--p);border:1px solid #444;color:#fff;border-radius:4px;padding:6px 6px 6px 12px;display:flex;gap:10px;align-items:center;font-size:14px;z-index:6;pointer-events:none;width:max-content;max-width:92%}
+.toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.toast button{background:#fff;color:#000;border:0;border-radius:3px;font:600 14px Oswald,sans-serif;text-transform:uppercase;padding:0 10px;min-height:36px;cursor:pointer}
+.scrim{position:absolute;inset:0;background:#0007;z-index:7;display:none}
+@media(max-width:899px){.scrim.on{display:block}}
+button:focus-visible,input:focus-visible{outline:2px solid var(--main);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<div class="scrim" id="scrim"></div>
+<aside id="panel" aria-label="Painel de missões">
+ <div class="box"><button class="x" id="closeP" aria-label="Fechar painel">✕</button><div class="st" style="color:#ffd65c;margin-bottom:4px">GTA VI · guia não oficial</div><h1 id="ptitle">Capítulo 1</h1><div class="st" id="pstats">Just Like Paradise | Feitas 0 de 0</div></div>
+ <nav class="chs" id="chs" role="tablist"></nav>
+ <div class="bar"><i id="pbar"></i></div>
+ <div class="search"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" stroke="#aaa" stroke-width="2" fill="none"/><path d="M11 11l4 4" stroke="#aaa" stroke-width="2"/></svg><input id="q" type="search" placeholder="Busque missões" aria-label="Buscar missões"></div>
+ <div class="hs"><button id="hideAll">Esconder tudo</button><button id="showAll">Mostrar tudo</button></div>
+ <div id="cats"></div>
+ <div class="opts">
+  <label><input type="checkbox" id="showDone">Mostrar as feitas no mapa (apagadas)</label>
+  <label><input type="checkbox" id="oldMap">Mapa em tom de pergaminho</label>
+ </div>
+ <div class="hint">Toque no pino para ver a missão. Marque como feita e ela some do mapa. Pinos ficam no bairro ou região da missão.<br><br><b>Guia não oficial de fã.</b> GTA VI é marca da Rockstar Games; este guia não tem ligação com a Rockstar. Mapa: pôster oficial "The Great State of Leonida" © Rockstar Games, usado sem fins comerciais.</div>
+</aside>
+<main id="mapbox">
+ <svg id="map" aria-label="Mapa de Leonida">
+  <g id="world"><image href="map.jpg" x="0" y="0" width="839" height="1169.5" preserveAspectRatio="none"/></g>
+  <g id="pins"></g>
+ </svg>
+ <div class="top"><button class="menu" id="openP"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 4h14M2 9h14M2 14h14" stroke="#fff" stroke-width="2.4"/></svg>Missões</button><div class="tabs" id="tabs" role="tablist"></div></div>
+ <div class="tip" id="tip"></div>
+ <div class="ctrl"><button id="zin" aria-label="Aproximar">+</button><button id="zout" aria-label="Afastar">−</button><button id="zfit" aria-label="Enquadrar capítulo" style="font-size:18px">⤢</button></div>
+ <div class="toast" id="toast"><span id="tmsg"></span><button id="undo">Desfazer</button></div>
+ <section class="card" id="card" aria-live="polite"></section>
+</main>
+</div>
+<script>
+// Áreas em coordenadas do pôster oficial "Leonida Map Poster" (prévia 900 px de largura). Posição por bairro/região.
+const AREAS={
+ kalaga:[431,279,'Mount Kalaga'],
+ gellhorn:[274,439,'Port Gellhorn'],
+ motel:[287,456,'Starlet Motel'],
+ cabaret:[262,428,'Delights Cabaret'],
+ dunk:[245,466,'Wild Hog Airfield (trailer do Dunk)'],
+ watkins:[292,482,'Watkins Auto Parts'],
+ mud:[434,393,'Thrillbilly Mud Club'],
+ mckittrick:[425,462,'McKittrick Farm (aprox.)'],
+ leonard:[622,446,'Leonard County'],
+ bunker:[530,318,'Bunker do Freddie (aprox.)'],
+ ambrosia:[499,439,'Ambrosia'],
+ cana:[580,462,'Canavial ao norte de Belville'],
+ millport:[593,282,'Millport'],
+ sundown:[455,640,'Sundown Private Airfield (aprox.)'],
+ grass:[405,818,'Grassrivers'],
+ lakebonner:[548,590,'Lake Bonner (aprox.)'],
+ vcia:[520,690,'VCIA'],
+ stockyard:[652,555,'Stockyard'],
+ bayside:[647,582,'Bayside'],
+ peacock:[599,788,'Peacock Bay'],
+ laperle:[611,572,'La Perle'],
+ crosstown:[628,612,'Crosstown'],
+ megamundo:[578,690,'Megamundo (aprox.)'],
+ littlecuba:[594,657,'Little Cuba'],
+ downtown:[632,659,'Downtown'],
+ tequesta:[607,733,'Tequesta'],
+ retreat:[656,730,'Tequesta Retreat'],
+ salton:[559,666,'Salton'],
+ southside:[562,801,'Southside'],
+ waxman:[695,657,'Waxman Island'],
+ washington:[778,548,'Washington Beach'],
+ oceanb:[776,644,'Ocean Beach'],
+ gloriana:[717,770,'Gloriana Key'],
+ oceanarium:[666,756,'Vice City Oceanarium'],
+ hospital:[645,645,'Vice City Hospital (Downtown)'],
+ heathcliff:[620,520,'Heathcliff Heights (aprox.)'],
+ leaflinks:[696,514,'Leaf Links'],
+ cellerica:[587,502,'Cellerica'],
+ hamlet:[499,845,'Hamlet'],
+ prison:[495,826,'Hamlet Correctional'],
+ hamletW:[457,856,'Oeste de Hamlet'],
+ southwind:[293,1053,'Southwind'],
+ bridge:[474,1053,'Ponte da rodovia 1A'],
+ keylento:[552,952,'Key Lento',470,1050],
+ casa:[528,1010,'Casa do Jason (Key Lento)'],
+ watson:[388,866,'Watson Bay'],
+ gambit:[505,966,'Gambit Bay'],
+ keysW:[197,1021,'Riquezas Keys'],
+ yacht:[828,670,'Iate (mar de Vice Beach)'],
+ north:[517,142,'Hyde Island'],
+ leonida:[450,560,'Leonida (qualquer lugar)']
+};
+// t: m=principal (amarelo), s=secundária/atividade (azul), p=perdível (rosa)
+// [id, cap, tipo, nome, ingles, personagem, area, nota]
+const RAW=[
+// ===== CAPÍTULO 1 =====
+['c1m1',1,'m','Prólogo','Prologue','Lucia','prison','Conversa com a orientadora da prisão.'],
+['c1m2',1,'m','Tá nervoso? Vai pescar','Gone Fishing','Jason e Donnie','bridge','Contrabando. ⚠ Pegar o dinheiro do trailer.'],
+['c1m3',1,'m','Preparativos','Gear Up','Jason','keylento',"Comprar a arma longa na Chuck's Tackle and Shot."],
+['c1m4',1,'m','Só um arranhão','Just a Scratch','Jason','keylento','Consertar e pintar o Ganado na oficina do Joey (Coastal Auto Care).'],
+['c1m5',1,'m','Pendência química','Lab Fees','Jason','keylento','Cobrar o aluguel do Brian na Moonstone Boutique.'],
+['c1m6',1,'m','Atenção indesejada','Unwanted Attention','Jason','bridge','Conhecer o Cal; roubar o Phoenix do pátio da polícia para o Brian.'],
+['c1m7',1,'m','Vê se desencana','Pipework','Jason (Mandy)','keylento','⚠ Pegar os charutos Macizo antes de sair do quintal da Mandy.'],
+['c1m8',1,'m','Ei, Arnold!','Hey Arnold!','Jason','keylento','Brian no Crastenburg Hotel, com escolha sobre o Arnold.'],
+['c1m9',1,'m','Island Dreams','Island Dreams','Jason','keylento','Mergulho com o caçador de tesouro Kenton.'],
+['c1m10',1,'m','Feng Shui','Feng Shui','Jason (Cal)','casa','Arrumar a casa para a Lucia.'],
+['c1m11',1,'m','De volta pra casa','Coming Home','Jason','prison','Buscar a Lucia na Hamlet Correctional. Antes: recados da Lucia e reformas.'],
+['c1m12',1,'m','BuckMe','Buck Me','Jason e Lucia','keylento','Abrir a conta BuckMe no Fleeca.'],
+['c1m13',1,'m','A missão do pacote de Donnie','Clean Up After Donnie','Jason','hamletW','Achar o pacote perto do ponto de pesca em Hamlet.'],
+['c1m14',1,'m','Caindo na real','Down to Earth','Jason e Lucia','keylento','Contrabando de hidroavião.'],
+['c1m15',1,'m','Tempo bom','Clear Skies','Jason','southwind','Começa na Sherwin Boatworks. Termina com os motoqueiros.'],
+['c1m16',1,'m','Curtindo a liberdade','Day Release','Jason e Lucia','keylento','Noite em Vice City com Mattia e Kat. ⚠ Óculos do iate.'],
+['c1m17',1,'m','Foi pro brejo','Swamped','Jason','keylento','Brian leva o Jason aos Kingfishers.'],
+['c1m18',1,'m','Don sumiu','Don Gone','Jason','keylento','Limpar o trailer do Donnie. ⚠ Óculos e H&L .38.'],
+['c1m19',1,'m','Recalibrando','Recalibration','Jason (Cal)','casa','Pescaria e jantar com o Cal e a Lucia.'],
+['c1m20',1,'m','Armadilha de turista','Tourist Trap','Jason e Lucia','keylento','⛔ PONTO SEM VOLTA. Faça a lista de perdíveis antes.'],
+['c1m21',1,'m','Nossa casa, nossa vida','Home Sweet Home','Lucia','casa','A Lucia foge de Key Lento. ⚠ Jaqueta do Andy.'],
+['c1m22',1,'m','Paciente impaciente','Discharge Time','Lucia','hospital','A Lucia tira o Jason do hospital.'],
+['c1s1',1,'s','Comprar comida','Pick Up Groceries','Jason','keylento','Recado da Lucia (antes de De volta pra casa).'],
+['c1s2',1,'s','Comprar flores','Buy Flowers','Jason','keylento','Recado da Lucia.'],
+['c1s3',1,'s','Comprar um colar','Buy Lucia a Necklace','Jason','keylento','Recado da Lucia.'],
+['c1s4',1,'s','Mudar o penteado','Get The Chop','Jason','keylento','Recado da Lucia.'],
+['c1s5',1,'s','Buscar a roupa dela','Get Lucia\'s Clothes','Jason','keylento','Recado da Lucia.'],
+['c1s6',1,'s','Depositar dinheiro no BuckMe','Deposit Cash Into BuckMe','Jason','keylento','Depois de BuckMe.'],
+['c1s7',1,'s','Poupar para o futuro','Save for the Future','Jason','keylento','$5.000 na Poupança da Família.'],
+['c1s8',1,'s','Construindo uma vida','Building a Life','Jason e Lucia','casa','Montar o móvel com a Lucia.'],
+['c1s9',1,'s','Pegue o Rum da Shirley','Get Shirley\'s Rum','Jason','casa','Vizinha Shirley. Antes de Armadilha de turista.'],
+['c1s10',1,'s','Roube a Scooter','Steal the Scooter','Jason','casa','Shirley. Antes de Armadilha de turista.'],
+['c1s11',1,'s','Drogas perdidas do Donnie','Donnie\'s Lost Drugs','Jason','watson','Mergulho, depois de Caindo na real.'],
+['c1s12',1,'s','Desafio do Cal','Cal\'s Challenge','Jason','gambit','Peixe-papagaio acima de 2 lb (círculo roxo). Troféu Baited My Tackle.'],
+['c1s13',1,'s','Bazar de garagem','Garage Sale','Jason','casa','Atividade só do cap. 1.'],
+['c1s14',1,'s','Reformas da casa','Home Repairs','Jason','casa','Degraus, telhado, muro e corrimão.'],
+['c1s15',1,'s','Treino na varanda','Porch Workout','Jason','casa','Agachamento, terra e supino; saco de pancada; pia Freshen Up.'],
+['c1s16',1,'s','Pesca no píer','Fishing','Jason','casa','Vara no píer atrás da casa. Modo Foco L3+R3.'],
+['c1s17',1,'s','Basquete no quintal','Backyard Hoops','Jason','casa','Atividade.'],
+['c1s18',1,'s','Mergulho de resgate do Kenton','Kenton Salvage','Jason','keysW','Pontos de mergulho em volta de Key Lento.'],
+['c1p1',1,'p','Dinheiro do trailer','Trailer Cash','Jason','bridge','Durante Tá nervoso? Vai pescar.'],
+['c1p2',1,'p','Charutos Macizo','Macizo Cigars','Jason','keylento','No quintal da Mandy, logo após Vê se desencana.'],
+['c1p3',1,'p','Revistas da casa do Jason (5)','Magazines','Jason','casa','Quarto, sala, galpão e varanda. Antes de Armadilha de turista.'],
+['c1p4',1,'p','Meditação na varanda','Balcony Meditation','Jason e Lucia','casa','Depois de Caindo na real; só no cap. 1.'],
+['c1p5',1,'p','Óculos do iate','Lucia\'s Sunglasses','Lucia','yacht','Em Curtindo a liberdade: casal na grade do deck do meio.'],
+['c1p6',1,'p','Buscar Lucia na saída do trabalho','Clock Out','Jason','keylento','Depois de Curtindo a liberdade, antes das 16h.'],
+['c1p7',1,'p','Ring the Bell!','Ring the Bell!','Jason','keylento','Rusty Anchor. Antes de Foi pro brejo.'],
+['c1p8',1,'p','Vender ao Donnie','Sell to Donnie','Jason','keylento','Antes de Foi pro brejo.'],
+['c1p9',1,'p','Óculos no banheiro + H&L .38','Don Gone loot','Jason','keylento','Em Don sumiu: abrir o porta-malas antes de destruir o carro.'],
+['c1p10',1,'p','Jaqueta do Andy','Andy\'s Jacket','Lucia','casa','Em Nossa casa, nossa vida.'],
+['c1p11',1,'p','Diálogo do jet ski','Jet Ski Dialogue','Lucia','prison','No prólogo, fugir pela água no Seashark: muda a conversa na prisão.'],
+// ===== CAPÍTULO 2 =====
+['c2m1',2,'m',"What's in the Bag?","What's in the Bag?",'Lucia','motel','Kelly County.'],
+['c2m2',2,'m','Ambulance Chaser','Ambulance Chaser','Lucia','motel',''],
+['c2m3',2,'m','Just Moved In','Just Moved In','Lucia','motel',''],
+['c2m4',2,'m',"Girls' Trip","Girls' Trip",'Lucia','motel','Logo depois: dança da Vicki (perdível).'],
+['c2m5',2,'m','Moses','Moses','Lucia','gellhorn',''],
+['c2m6',2,'m','Daily Driver','Daily Driver','Lucia','gellhorn',''],
+['c2m7',2,'m','Slam Dunk','Slam Dunk','Lucia','dunk','No trailer do Dunk. ⚠ Dinheiro do Dr. Bill na pista.'],
+['c2m8',2,'m','Breakfast Run','Breakfast Run','Lucia','motel','Começa no quarto do Starlet Motel.'],
+['c2m9',2,'m','Coffee Break','Coffee Break','Jason','motel',''],
+['c2m10',2,'m','Afternoon Delight','Afternoon Delight','Jason e Lucia','gellhorn',''],
+['c2m11',2,'m','Checking Out','Checking Out','Jason e Lucia','motel','⛔ PONTO SEM VOLTA (porta do banheiro do quarto). ⚠ Escopeta na cama.'],
+['c2s1',2,'s','Thrillbillies','Thrillbillies','Jason','mud','Jobs do Mud Club do Billy (continuam no cap. 3).'],
+['c2s2',2,'s','Twist Wrist','Twist Wrist','Jason','mud','Job opcional.'],
+['c2s3',2,'s','Smash','Smash','Jason','gellhorn','Job opcional.'],
+['c2s4',2,'s','Grab','Grab','Jason','gellhorn','Job opcional.'],
+['c2s5',2,'s','Veteran Hunted','Veteran Hunted','Jason','gellhorn','1º job de caça do Bret, depois de Coffee Break. Antes de Checking Out.'],
+['c2s6',2,'s','Carros do Moses (6)','Moses car jobs','Lucia','watkins','Watkins Auto Parts. Rende o Sultan do Moses.'],
+['c2s7',2,'s','Check Out McKittrick Farm','Check Out McKittrick Farm','Jason','mckittrick','Folheto do Kyle no motel. Salve antes.'],
+['c2s8',2,'s','Collect Chemicals for Kyle','Collect Chemicals for Kyle','Jason','leonard','Leonard County.'],
+['c2s9',2,'s','Route 628 (pesos na piscina)','Route 628','Lucia','motel','Atividade.'],
+['c2p1',2,'p','Carta Victor Maravilla','Card','Lucia','motel','Porta da geladeira da cozinha do motel.'],
+['c2p2',2,'p','Carta Vicki','Card','Lucia','motel','Chão do banheiro da recepção.'],
+['c2p3',2,'p','Carta Bryson Powers','Card','Lucia','motel','Máquina de lavar da lavanderia.'],
+['c2p4',2,'p','Revistas do motel (2)','Magazines','Lucia','motel','Recepção e balcão do refeitório.'],
+['c2p5',2,'p','Ronco do Dominator do Wyman','Wyman','Lucia','motel','Estacionamento, com a Lucia.'],
+['c2p6',2,'p','Pagar a conta da Linda cedo','Linda','Lucia','motel','Libera o colar da Lucia.'],
+['c2p7',2,'p','Dança da Vicki','Vicki\'s Dance','Jason','cabaret',"Delights Cabaret, logo depois de Girls' Trip."],
+['c2p8',2,'p','Dinheiro extra do Dr. Bill','Slam Dunk cash','Lucia','dunk','Revistar a pista em Slam Dunk.'],
+['c2p9',2,'p','Escopeta na cama','Shotgun','Lucia','motel','Em Checking Out, antes da briga.'],
+// ===== CAPÍTULO 3 =====
+['c3m1',3,'m','Welcome to Vice City','Welcome to Vice City','Jason','lakebonner','Na rodovia de entrada de Vice City.'],
+['c3m2',3,'m',"Dealer's Choice","Dealer's Choice",'Jason','crosstown','Logo depois: post do 1010 no Snapmatic.'],
+['c3m3',3,'m','Meet the Heders','Meet the Heders','Jason e Lucia','bayside',''],
+['c3m4',3,'m','Dubious Provenance','Dubious Provenance','Jason e Lucia','bayside','Partes 2 e 3: confiar no Halifax e ligar de volta.'],
+['c3m5',3,'m','Mami Knows Best','Mami Knows Best','Lucia','peacock',''],
+['c3m6',3,'m','South Leonida Real Estate','South Leonida Real Estate','Lucia','hamlet',''],
+['c3m7',3,'m','Tyrone','Tyrone','Jason','salton','Prédio do Tyrone.'],
+['c3m8',3,'m','Here, Kitty Kitty','Here, Kitty Kitty','Jason','salton','Apê do Tyrone.'],
+['c3m9',3,'m','Car Service','Car Service','Lucia','salton','Desmanche em Salton.'],
+['c3m10',3,'m','Top Billing','Top Billing','Jason e Lucia','crosstown',''],
+['c3m11',3,'m','Boobie Time','Boobie Time','Jason','crosstown','Libera os roubos de joalheria do Yasmani.'],
+['c3m12',3,'m','First Impressions','First Impressions','Jason e Lucia','waxman',''],
+['c3m13',3,'m','Caught Slipping','Caught Slipping','Jason e Lucia','bayside',''],
+['c3m14',3,'m','Crosstown Traffic','Crosstown Traffic','Jason e Lucia','laperle','Docas de La Perle.'],
+['c3m15',3,'m','Credit Check','Credit Check','Jason e Lucia','crosstown','Libera bancos pequenos e Payday Loans.'],
+['c3m16',3,'m','Steal the Zorrusso for Randy','Steal the Zorrusso','Jason ou Lucia','oceanb','Garagem do Hathaway Apartments.'],
+['c3m17',3,'m','Sinfrontera National Bank','Sinfrontera National Bank','Lucia','tequesta',''],
+['c3m18',3,'m','Security Expert','Security Expert','Lucia','lakebonner','Estates at Lake Bonner.'],
+['c3m19',3,'m','Ride or Die','Ride or Die','Jason','crosstown',''],
+['c3m20',3,'m','Company Property','Company Property','Jason e Lucia','hamlet',''],
+['c3m21',3,'m','The Missing Link','The Missing Link','Lucia e Jason','watson','⚠ Duke 1922 dourada no chão da sala de fotos.'],
+['c3m22',3,'m','Safe Word','Safe Word','Jason e Lucia','stockyard','⚠ Cofre do Gil: Kalinga .50 e $1.500.'],
+['c3m23',3,'m','Cooties','Cooties','Jason e Lucia','crosstown',''],
+['c3m24',3,'m','Hidden Charges','Hidden Charges','Jason e Lucia','stockyard','Sala de planejamento do Raul.'],
+['c3m25',3,'m','Bricked Up','Bricked Up','Jason e Lucia','bayside','⚠ Bolsa vermelha na mesa da 1ª sala ($3.500).'],
+['c3m26',3,'m','The Cartel Heist','The Cartel Heist','Jason e Lucia','stockyard','⛔ PONTO SEM VOLTA (Go Now).'],
+['c3s1',3,'s','Corridas do Yago','Yago street races','Jason','salton','Join a Street Race, Bumper to Bumper, Brother to Brother.'],
+['c3s2',3,'s','Cellerica (Andy)','Andy strand','Lucia','cellerica','Pay the Cellerica Fee, Peach!, Read the Label.'],
+['c3s3',3,'s','Buddy? (Kyle)','Buddy?','Jason','leonard','Depois de Collect Chemicals.'],
+['c3s4',3,'s','Laboratórios Kitty Litter','Kitty Litter labs','Jason','salton','Do Tyrone.'],
+['c3s5',3,'s','Lista de desejos do Randy (16 carros)',"Randy's Wish List",'Jason ou Lucia','oceanb',''],
+['c3s6',3,'s','Joalherias do Yasmani',"Yasmani's Jewelry Jobs",'Jason e Lucia','littlecuba','Depois de Boobie Time.'],
+['c3s7',3,'s','Sisters of the Sea','Sisters of the Sea','Jason','oceanarium','Libertar a orca do Oceanário (Dodos Rising).'],
+['c3p1',3,'p','Race Against Yago','Race Against Yago','Jason','salton','No dia em que aparece a ampulheta.'],
+['c3p2',3,'p','No Paws Clause (raposa)','No Paws Clause','Jason','crosstown','Miramar Drive, 21h às 4h. Se passar direto, some.'],
+['c3p3',3,'p','Post e murais do 1010 (5)','1010 Murals','Jason','crosstown','Snapmatic > Descobrir. Antes do Sinfrontera. Cheetah no Southside Storage.'],
+['c3p4',3,'p','Laptop da Vanessa / Pfister Growler','Vanessa laptop','Jason','bayside','Código 92665 na garagem da Del Rio Boulevard.'],
+['c3p5',3,'p','Duke 1922 dourada','Monty\'s pistol','Lucia','watson','Em The Missing Link.'],
+['c3p6',3,'p','Kalinga .50 do Gil + $1.500','Gil\'s safe','Jason','stockyard','Em Safe Word, os 3 estágios do cofre.'],
+['c3p7',3,'p','Bolsa vermelha ($3.500)','Bricked Up bag','Jason','bayside','Em Bricked Up.'],
+['c3p8',3,'p','Revistas do apê de Bayside (2)','Magazines','Jason','bayside','Banheira e mesa da TV.'],
+['c3p9',3,'p','Dwnfly no clube','Dwnfly','Lucia','washington','Mexer no botão de grave da pista.'],
+['c3p10',3,'p','Carros da entrada do Y Hotel','Y Hotel cars','Jason','washington',''],
+['c3p11',3,'p','Tela de dinheiro antes do Cartel Heist','Money check','Jason','stockyard','O cap. 4 cobra $75.000.'],
+// ===== CAPÍTULO 4 =====
+['c4m1',4,'m','Ocean Beach','Ocean Beach','Jason','bayside','⛔ Sair do apê do Boobie remove o laptop.'],
+['c4m2',4,'m','Another Life','Another Life','Lucia','hamlet','Flashback na casa antiga.'],
+['c4m3',4,'m','Company Cars','Company Cars','Jason','washington','Saguão do Y Hotel.'],
+['c4m4',4,'m','Lawyer Up','Lawyer Up','Jason','downtown','Lucretia Law Group.'],
+['c4m5',4,'m','Party Hard','Party Hard','Jason e Lucia','vcia','Lounge de jatos do aeroporto.'],
+['c4m6',4,'m','Heavy Lifting','Heavy Lifting','Jason e Lucia','crosstown',''],
+['c4m7',4,'m','Photo/Shoot','Photo/Shoot','Jason e Lucia','tequesta','The Borough Condos.'],
+['c4m8',4,'m','Making Gainz','Making Gainz','Lucia','stockyard','⚠ Esteroides da Lucia.'],
+['c4m9',4,'m','Blood Sweat and Gear','Blood Sweat and Gear','Lucia','stockyard','Ajax Gym.'],
+['c4m10',4,'m','Watch It','Watch It','Jason','washington',''],
+['c4m11',4,'m','Amateur Hour','Amateur Hour','Lucia','washington',''],
+['c4m12',4,'m','Cash Injections','Cash Injections','Lucia','oceanb',''],
+['c4m13',4,'m','Dirty Work','Dirty Work','Lucia e Jason','stockyard','Sala do Raul.'],
+['c4m14',4,'m','Too Much Baggage','Too Much Baggage','Jason','vcia',''],
+['c4m15',4,'m','Adventures in Babysitting','Adventures in Babysitting','Jason','gloriana','Mansão do Andrés de León.'],
+['c4m16',4,'m','Fresh Evidence','Fresh Evidence','Jason','crosstown',''],
+['c4m17',4,'m',"Child's Play","Child's Play",'Jason e Lucia','megamundo','Depois: ligação da Shayna.'],
+['c4m18',4,'m','Power Play','Power Play','Jason e Lucia','salton','Faça Bad Driver! antes.'],
+['c4m19',4,'m','Close Surveillance','Close Surveillance','Jason','oceanb',''],
+['c4m20',4,'m','Delivery Method','Delivery Method','Jason','crosstown',''],
+['c4m21',4,'m','Team Building','Team Building','Lucia','washington',''],
+['c4m22',4,'m','Fully Catered','Fully Catered','Jason e Lucia','vcia',''],
+['c4m23',4,'m','Headliners','Headliners','Jason e Lucia','washington',''],
+['c4m24',4,'m','VCIA Takedown','VCIA Takedown','Jason e Lucia','stockyard','⛔ Fecha a academia. ⚠ LMG-6 do Francisco.'],
+['c4m25',4,'m','Sunset','Sunset','Jason e Lucia','washington','⛔ PONTO SEM VOLTA. Salve antes (recepção do Y Hotel).'],
+['c4m26',4,'m','Starting from Zero','Starting from Zero','Jason e Lucia','laperle','Barcaça de lixo, logo após Sunset.'],
+['c4s1',4,'s','Roubos a cofres de banco (8)',"That's Where the Money Is",'Jason e Lucia','oceanb','Yasmani, Café Orquídea. Depois de VCIA Takedown.'],
+['c4s2',4,'s','Entregas do Pilot Pete',"Pete's deliveries",'Jason','sundown','Pistas em Mariana, Kelly e Leonard.'],
+['c4s3',4,'s','Pitch de NFT do Eddie Acosta','Eddie Acosta','Jason','heathcliff',''],
+['c4s4',4,'s','Mamba GTC do Randy','Randy\'s Mamba GTC','Jason','leaflinks','Mansão em Leaf Links.'],
+['c4s5',4,'s','Carros grátis da Status Auto','Status Auto Imports','Jason','bayside','Logo no início do cap. 4.'],
+['c4s6',4,'s','Taxa do advogado Abe ($75.000)','Abe\'s fee','Jason','downtown','Pagar pelo BuckMe.'],
+['c4p1',4,'p','Bad Driver! (Felipe)','Bad Driver!','Jason','millport','Bar de Millport, antes de Power Play.'],
+['c4p2',4,'p','Impaler anos 80 do Felipe',"Collect Felipe's Gift",'Jason','millport','Só se poupar o Felipe.'],
+['c4p3',4,'p','Ligação da Shayna','This Is a Free Call From…','Lucia','southside','Busca com ampulheta (Hamlet/Southside).'],
+['c4p4',4,'p','Passing the Torch: KZ-59 e cofre','Pilot Pete','Jason','sundown','Sala dos fundos do hangar.'],
+['c4p5',4,'p','LMG-6 do Francisco','LMG-6','Jason','laperle','Tiroteio final do VCIA Takedown.'],
+['c4p6',4,'p','H&L .38 Jack Sheepe','Biff\'s Gun Supply','Jason','millport',''],
+['c4p7',4,'p','Nagasaki SFB 1000 do Draquon','Draquon','Jason','laperle','Beco atrás da funilaria.'],
+['c4p8',4,'p','Barco Ultimate Edition','UE boat','Jason','washington','Só Ultimate Edition.'],
+['c4p9',4,'p','Poupança da Família','Family Savings','Jason e Lucia','downtown','Conta corrente congela no cap. 5.'],
+// ===== CAPÍTULO 5 =====
+['c5m1',5,'m','Bird in the Hand','Bird in the Hand','Jason e Lucia','downtown','Torre do Giorgio.'],
+['c5m2',5,'m','Taking Liberties','Taking Liberties','Jason','downtown','Torre do Giorgio.'],
+['c5m3',5,'m','VC Baby','VC Baby','Jason','gloriana','Cobertura do Giorgio.'],
+['c5m4',5,'m','Doggie Bag','Doggie Bag','Lucia','gloriana',''],
+['c5m5',5,'m','Operation Savage Glory','Operation Savage Glory','Jason e Lucia','retreat','Tequesta Retreat.'],
+['c5m6',5,'m','Protective Custody','Protective Custody','Jason e Lucia','downtown','⚠ Salvar em outro espaço antes (finais).'],
+['c5m7',5,'m','The End of the Road','The End of the Road','Jason e Lucia','keylento','Nas Keys.'],
+['c5s1',5,'s','Strangers & Freaks','Strangers & Freaks','Jason e Lucia','leonida','Ícones roxos pós-créditos.'],
+['c5s2',5,'s',"Retest Freddie's Defenses","Retest Freddie's Defenses",'Jason','bunker','Bunker ao norte do Lake Leonida. Libera furacões.'],
+['c5s3',5,'s','Hyde Island','Hyde Island','Jason','north','Caçada solo nas ilhas do norte.'],
+['c5p1',5,'p','$2 milhões na Poupança','Family Savings','Jason e Lucia','downtown','Para o final que exige isso.'],
+['c5p2',5,'p','Meet Abe (Proceed)','Unfinished Business','Jason e Lucia','downtown','⛔ PONTO SEM VOLTA: escritório do Abe.'],
+// ===== QUALQUER CAPÍTULO (aparece em todas as abas) =====
+['x1',0,'p','Voz da criança no canavial','Cane field voice','Lucia','cana','Sozinha, 0h–4h do jogo, ao norte de Belville (entre Ambrosia e Waning Sands).'],
+['x2',0,'p','2ª fala da criança','Cane field voice 2','Lucia','cana','Voltar 3 a 4 dias depois no jogo.']
+];
+</script>
+<script>
+{
+const CH=[[1,'Just Like Paradise'],[2,'Paradise Lost'],[3,'Tits Ass Drug Money'],[4,'Vice City, Baby'],[5,'Top of the World, Ma']];
+const CAT=[['m','Missões principais','#ffd65c'],['s','Missões secundárias','#7fc0ff'],['p','Perdíveis','#ff9cbb']];
+const COL={m:'#ffd65c',s:'#7fc0ff',p:'#ff9cbb'},TN={m:'Missão principal',s:'Secundária / atividade',p:'Perdível'};
+const MW=839,MH=1169.5,OFF=30.5;for(const k in AREAS){const A=AREAS[k];A[0]-=OFF;A[1]-=OFF;if(A.length>3){A[3]-=OFF;A[4]-=OFF}}
+const ITEMS=RAW.map(r=>({id:r[0],ch:r[1],t:r[2],name:r[3],en:r[4],who:r[5],area:r[6],note:r[7]}));
+const BY={};ITEMS.forEach(i=>BY[i.id]=i);
+for(const c of [1,2,3,4,5])for(const t of 'msp'){let n=0;ITEMS.filter(i=>i.ch===c&&i.t===t).forEach(i=>i.n=++n)}
+ITEMS.filter(i=>i.ch===0).forEach((i,k)=>i.n=k+1);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const st={ch:1,types:{m:true,s:true,p:true},showDone:false,old:false,exp:{m:true}};
+let done=new Set();
+try{done=new Set(JSON.parse(localStorage.getItem('gta6done')||'[]'));Object.assign(st,JSON.parse(localStorage.getItem('gta6ui')||'{}'))}catch(e){}
+const saveLocal=()=>{try{localStorage.setItem('gta6done',JSON.stringify([...done]));localStorage.setItem('gta6ui',JSON.stringify(st))}catch(e){}};
+
+const svg=$('map'),world=$('world'),pinsG=$('pins'),box=$('mapbox');
+let W=0,H=0;const v={s:.3,tx:0,ty:0};
+const chItems=()=>ITEMS.filter(i=>i.ch===st.ch||i.ch===0);
+let P={};
+function pos(){const by={};P={};for(const i of chItems())(by[i.area]=by[i.area]||[]).push(i);
+ for(const a in by){const [x,y,,x2,y2]=AREAS[a],L=by[a].sort((p,q)=>'mps'.indexOf(p.t)-'mps'.indexOf(q.t)||p.n-q.n);if(x2!=null){const m=L.length;L.forEach((i,k)=>{const f=m>1?k/(m-1):.5,sd=(k%3-1)*9;P[i.id]=[x+(x2-x)*f+sd*.77,y+(y2-y)*f+sd*.64]});continue}L.forEach((i,k)=>{const ang=k*2.39996,r=k?8*Math.sqrt(k):0;P[i.id]=[x+r*Math.cos(ang),y+r*Math.sin(ang)]})}}
+const minS=()=>Math.min(W/MW,H/MH)*.85;
+function clamp(){v.s=Math.max(minS(),Math.min(9,v.s));const mw=MW*v.s,mh=MH*v.s,m=80;v.tx=Math.min(W-m,Math.max(m-mw,v.tx));v.ty=Math.min(H-m,Math.max(m-mh,v.ty))}
+function apply(){clamp();world.setAttribute('transform',`translate(${v.tx} ${v.ty}) scale(${v.s})`);
+ for(const g of pinsG.children){const p=P[g.dataset.id];g.setAttribute('transform',`translate(${(p[0]*v.s+v.tx).toFixed(1)} ${(p[1]*v.s+v.ty).toFixed(1)})`)}}
+const drop='M0 0C-3-7-13-13-13-23A13 13 0 1 1 13-23C13-13 3-7 0 0Z';
+function glyph(t,n,c){if(t==='m')return `<text x="0" y="${c-1}" text-anchor="middle" dominant-baseline="middle" font-family="Oswald,sans-serif" font-weight="600" font-size="${n>9?12:14}" fill="#1a1a1a">${n}</text>`;
+ if(t==='s')return `<circle cx="0" cy="${c-1}" r="6" fill="none" stroke="#1a1a1a" stroke-width="2.2"/><circle cx="0" cy="${c-1}" r="2" fill="#1a1a1a"/>`;
+ return `<path d="M-1.8 ${c-9}h3.6l-.8 9h-2Z M0 ${c+2.5}m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0" fill="#1a1a1a"/>`}
+function pinSVG(i){const ok=done.has(i.id);
+ return `<g class="pin" data-id="${i.id}"${ok?' opacity=".45"':''}><ellipse cx="0" cy="1" rx="6" ry="2.4" fill="#0006"/><path d="${drop}" fill="${COL[i.t]}" stroke="#1a1a1a" stroke-opacity=".55" stroke-width="1.5"/>${ok?'<path d="M-6 -23l4 4 8-9" stroke="#1a1a1a" stroke-width="3" fill="none"/>':glyph(i.t,i.n,-23)}<circle cy="-20" r="20" fill="transparent"/></g>`}
+const visible=()=>chItems().filter(i=>st.types[i.t]&&(st.showDone||!done.has(i.id)));
+function drawPins(){pos();const vis=visible().sort((a,b)=>'psm'.indexOf(a.t)-'psm'.indexOf(b.t)||b.n-a.n);pinsG.innerHTML=vis.map(pinSVG).join('');apply()}
+function fit(){const items=chItems().filter(i=>i.ch===st.ch&&st.types[i.t]);if(!items.length)return;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+ for(const i of items){const p=P[i.id];x0=Math.min(x0,p[0]);y0=Math.min(y0,p[1]);x1=Math.max(x1,p[0]);y1=Math.max(y1,p[1])}
+ const bw=x1-x0+120,bh=y1-y0+170;v.s=Math.min(W/bw,H/bh,4);v.tx=W/2-(x0+x1)/2*v.s;v.ty=H/2+20-(y0+y1)/2*v.s;apply()}
+function resize(){const r=box.getBoundingClientRect(),first=!W;W=r.width;H=r.height;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);if(first)fit();else apply()}
+function zoomAt(f,cx,cy){const s0=v.s;v.s=Math.max(minS(),Math.min(9,v.s*f));const k=v.s/s0;v.tx=cx-(cx-v.tx)*k;v.ty=cy-(cy-v.ty)*k;apply()}
+
+// gestos
+const ptr=new Map();let downT=null,moved=0,last=null;
+box.addEventListener('pointerdown',e=>{if(e.target.closest('button,.card,.toast,.top'))return;ptr.set(e.pointerId,[e.clientX,e.clientY]);if(ptr.size===1){downT=e.target.closest('.pin');moved=0}last=null;tip.style.display='none'});
+addEventListener('pointermove',e=>{if(!ptr.has(e.pointerId)){hover(e);return}const o=ptr.get(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);
+ if(ptr.size===1){const dx=e.clientX-o[0],dy=e.clientY-o[1];moved+=Math.abs(dx)+Math.abs(dy);v.tx+=dx;v.ty+=dy;apply()}
+ else if(ptr.size===2){moved+=99;const [a,b]=[...ptr.values()],r=box.getBoundingClientRect();const d=Math.hypot(a[0]-b[0],a[1]-b[1]),cx=(a[0]+b[0])/2-r.left,cy=(a[1]+b[1])/2-r.top;
+  if(last){v.tx+=cx-last.cx;v.ty+=cy-last.cy;zoomAt(d/last.d,cx,cy)}last={d,cx,cy}}});
+addEventListener('pointerup',e=>{if(!ptr.has(e.pointerId))return;ptr.delete(e.pointerId);last=null;if(!ptr.size&&moved<10){if(downT)openCard(downT.dataset.id);else closeCard()}});
+addEventListener('pointercancel',e=>{ptr.delete(e.pointerId);last=null;moved=99});
+box.addEventListener('wheel',e=>{e.preventDefault();const r=box.getBoundingClientRect();zoomAt(Math.exp(-e.deltaY*.0015),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+$('zin').onclick=()=>zoomAt(1.5,W/2,H/2);$('zout').onclick=()=>zoomAt(1/1.5,W/2,H/2);$('zfit').onclick=fit;
+const tip=$('tip');
+function hover(e){if(e.pointerType!=='mouse')return;const g=e.target.closest&&e.target.closest('.pin');if(!g){tip.style.display='none';return}
+ const i=BY[g.dataset.id],r=box.getBoundingClientRect(),p=P[i.id];tip.textContent=(i.t==='m'?i.n+'. ':'')+i.name;tip.style.left=(p[0]*v.s+v.tx)+'px';tip.style.top=(p[1]*v.s+v.ty-48)+'px';tip.style.display='block'}
+
+// cartão da missão
+const card=$('card');
+function closeCard(){card.classList.remove('open')}
+function openCard(id){const i=BY[id],ok=done.has(id);
+ const num=i.ch===0?'Qualquer capítulo':`Capítulo ${i.ch} · ${i.t==='m'?'missão '+i.n+' de '+ITEMS.filter(x=>x.ch===i.ch&&x.t==='m').length:TN[i.t].toLowerCase()+' '+i.n}`;
+ card.innerHTML=`<div class="row1"><svg width="34" height="44" viewBox="-15 -40 30 42" aria-hidden="true" style="flex:none"><path d="${drop}" fill="${COL[i.t]}"/>${glyph(i.t,i.n,-23)}</svg><div style="flex:1">
+ <div class="tag" style="color:${COL[i.t]}">${esc(num)}</div><h2>${esc(i.name)}</h2><div class="en">${i.en&&i.en!==i.name?esc(i.en):''}</div></div></div>
+ <p><b>Personagem:</b> ${esc(i.who)}</p><p><b>Local:</b> ${esc(AREAS[i.area][2])}</p>${i.note?`<p>${esc(i.note)}</p>`:''}
+ <div class="acts"><button class="ok" id="tog">${ok?'Voltar pro mapa':'Feita ✓ tirar do mapa'}</button><button class="no" id="xc">Fechar</button></div>`;
+ $('tog').onclick=()=>{toggle(id);closeCard()};$('xc').onclick=closeCard;card.classList.add('open');
+ const p=P[id];if(p){const sy=p[1]*v.s+v.ty;if(sy>H*.5){v.ty-=sy-H*.35;apply()}}}
+let undoId=null,tt=0;
+function toggle(id,quiet){if(done.has(id))done.delete(id);else{done.add(id);if(!quiet){undoId=id;$('tmsg').textContent=`"${BY[id].name}" saiu do mapa`;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),4000)}}saveLocal();push();render()}
+$('undo').onclick=()=>{if(undoId&&done.has(undoId)){done.delete(undoId);saveLocal();push();render()}$('toast').classList.remove('on')};
+
+// painel
+const panel=$('panel'),scrim=$('scrim');
+const openP=()=>{panel.classList.add('open');scrim.classList.add('on')},closeP=()=>{panel.classList.remove('open');scrim.classList.remove('on')};
+$('openP').onclick=openP;$('closeP').onclick=closeP;scrim.onclick=closeP;
+const mini=t=>`<svg class="ic" viewBox="-15 -40 30 42" aria-hidden="true"><path d="${drop}" fill="${COL[t]}"/>${t==='m'?'<path d="M0-31l2.6 5.4 5.9.8-4.3 4.1 1 5.9L0-17.6-5.2-14.8-4.2-20.7-8.5-24.8-2.6-25.6Z" fill="#1a1a1a"/>':glyph(t,0,-23)}</svg>`;
+function renderPanel(){const q=$('q').value.trim().toLowerCase(),its=chItems();
+ const mine=ITEMS.filter(i=>i.ch===st.ch),d=mine.filter(i=>done.has(i.id)).length;
+ $('ptitle').textContent='Capítulo '+st.ch;$('pstats').textContent=`${CH[st.ch-1][1]} | Feitas ${d} de ${mine.length}`;$('pbar').style.width=(mine.length?d*100/mine.length:0)+'%';
+ const tabsH=CH.map(([n])=>`<button role="tab" aria-selected="${n===st.ch}" data-c="${n}">${n}</button>`).join('');$('chs').innerHTML=tabsH;$('tabs').innerHTML=tabsH;
+ $('cats').innerHTML=CAT.map(([t,nm])=>{const a=its.filter(i=>i.t===t),ok=a.filter(i=>done.has(i.id)).length,f=q?a.filter(i=>(i.name+' '+i.en+' '+AREAS[i.area][2]).toLowerCase().includes(q)):a;
+  const exp=q?f.length>0:st.exp[t];
+  return `<div class="cat${exp?' exp':''}" data-t="${t}"><div class="ch${st.types[t]?'':' off'}" data-act="vis">${mini(t)}<span class="nm">${nm}</span><span class="ct">${ok}/${a.length}</span>
+  <button class="eye" data-act="vis" aria-label="${st.types[t]?'Esconder':'Mostrar'} ${nm} no mapa">${st.types[t]?'<svg width="18" height="18" viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="#fff"/></svg>':'<svg width="18" height="18" viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z M3 3l18 18" fill="none" stroke="#888" stroke-width="2"/></svg>'}</button>
+  <button class="chev" data-act="exp" aria-label="Abrir lista" aria-expanded="${exp}"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M2 5l5 5 5-5" stroke="#000" stroke-width="2.4" fill="none"/></svg></button></div>
+  <div class="items">${f.map(i=>`<div class="it${done.has(i.id)?' ok':''}" data-id="${i.id}"><span class="n" style="background:${COL[t]}">${i.ch===0?'∗':t==='m'?i.n:t==='p'?'!':'•'}</span><span class="t">${esc(i.name)}<small>${esc(i.en!==i.name?i.en+' · ':'')}${esc(AREAS[i.area][2])}</small></span><input type="checkbox" aria-label="Feita" ${done.has(i.id)?'checked':''}></div>`).join('')||'<div class="it"><span class="t"><small>Nada encontrado</small></span></div>'}</div></div>`}).join('');
+ $('showDone').checked=st.showDone;$('oldMap').checked=st.old;svg.classList.toggle('old',st.old)}
+const pickCh=e=>{const b=e.target.closest('button');if(!b)return;st.ch=+b.dataset.c;saveLocal();closeCard();render();fit()};
+$('chs').addEventListener('click',pickCh);$('tabs').addEventListener('click',pickCh);
+$('cats').addEventListener('click',e=>{const it=e.target.closest('.it[data-id]');
+ if(it){const id=it.dataset.id;if(e.target.matches('input')){toggle(id,true);return}
+  const i=BY[id];if(!st.types[i.t])st.types[i.t]=true;if(done.has(id))st.showDone=true;saveLocal();render();
+  const p=P[id];v.s=Math.max(v.s,2.6);v.tx=W/2-p[0]*v.s;v.ty=H*.35-p[1]*v.s;apply();closeP();openCard(id);return}
+ const c=e.target.closest('.cat'),a=e.target.closest('[data-act]');if(!c||!a)return;const t=c.dataset.t;
+ if(a.dataset.act==='exp'){e.stopPropagation();st.exp[t]=!st.exp[t]}else st.types[t]=!st.types[t];saveLocal();render()});
+$('hideAll').onclick=()=>{for(const t in st.types)st.types[t]=false;saveLocal();render()};
+$('showAll').onclick=()=>{for(const t in st.types)st.types[t]=true;saveLocal();render()};
+$('q').addEventListener('input',renderPanel);
+$('showDone').onchange=e=>{st.showDone=e.target.checked;saveLocal();render()};
+$('oldMap').onchange=e=>{st.old=e.target.checked;saveLocal();render()};
+function render(){renderPanel();drawPins()}
+
+addEventListener('claude:export',e=>e.detail.setRows('#cats',ITEMS.map(i=>({'Capítulo':i.ch||'Qualquer','Tipo':TN[i.t],'Nº':i.n,'Missão':i.name,'Inglês':i.en,'Personagem':i.who,'Local':AREAS[i.area][2],'Nota':i.note,'Feita':done.has(i.id)?'sim':'não'}))));
+
+// progresso salvo na conta, com o navegador como reserva
+let ref=null,busy=false,dirty=false;
+async function push(){if(!ref)return;if(busy){dirty=true;return}busy=true;try{await ref.set({done:[...done],at:Date.now()})}catch(e){}busy=false;if(dirty){dirty=false;push()}}
+(async()=>{try{if(!window.claude?.use)return;const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!user)return;const id=await user.id();if(!id)return;
+ const r=db.doc('data/users/'+id+'/progress');r.onSnapshot(snap=>{if(snap.metadata?.fromCache||snap.metadata?.hasPendingWrites)return;
+  if(!ref){ref=r;const rem=snap.exists?(snap.data().done||[]):[];rem.forEach(x=>done.add(x));saveLocal();render();if(done.size!==rem.length||!snap.exists)push();return}
+  if(snap.exists&&!busy){done=new Set(snap.data().done||[]);saveLocal();render()}},()=>{})}catch(e){}})();
+
+new ResizeObserver(resize).observe(box);
+render();
+}
+</script>
+</body>
+</html>
