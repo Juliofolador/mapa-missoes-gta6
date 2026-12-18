@@ -57,6 +57,8 @@ main{flex:1;position:relative;overflow:hidden;background:var(--sea);touch-action
 #map{position:absolute;inset:0;width:100%;height:100%;display:block}
 #map.old image{filter:sepia(.75) saturate(.55) brightness(1.08) contrast(.92)}
 .pin{cursor:pointer}
+.handle{position:absolute;left:0;top:50%;transform:translateY(-50%);width:30px;height:72px;border:0;border-radius:0 6px 6px 0;background:var(--p);color:#fff;font:800 18px/1 Nunito;cursor:pointer;box-shadow:2px 0 10px #0006;z-index:3}
+@media(min-width:900px){aside{transition:margin-left .25s}#app.pc aside{margin-left:-342px}}
 .top{position:absolute;top:calc(8px + env(safe-area-inset-top));left:8px;right:8px;display:flex;gap:6px;align-items:center;pointer-events:none}
 .top>*{pointer-events:auto}
 .menu{height:44px;border:0;border-radius:4px;background:var(--p);color:#fff;font:600 15px Oswald,sans-serif;text-transform:uppercase;padding:0 12px;display:flex;gap:8px;align-items:center;cursor:pointer;box-shadow:0 2px 10px #0006}
@@ -108,6 +110,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--main);outline-o
   <g id="pins"></g>
  </svg>
  <div class="top"><button class="menu" id="openP"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 4h14M2 9h14M2 14h14" stroke="#fff" stroke-width="2.4"/></svg>Missões</button><div class="tabs" id="tabs" role="tablist"></div></div>
+ <button class="handle" id="handle" aria-label="Guardar ou abrir o painel">◀</button>
  <div class="tip" id="tip"></div>
  <div class="ctrl"><button id="zin" aria-label="Aproximar">+</button><button id="zout" aria-label="Afastar">−</button><button id="zfit" aria-label="Enquadrar capítulo" style="font-size:18px">⤢</button></div>
  <div class="toast" id="toast"><span id="tmsg"></span><button id="undo">Desfazer</button></div>
@@ -443,6 +446,11 @@ $('undo').onclick=()=>{if(undoId&&done.has(undoId)){done.delete(undoId);saveLoca
 const panel=$('panel'),scrim=$('scrim');
 const openP=()=>{panel.classList.add('open');scrim.classList.add('on')},closeP=()=>{panel.classList.remove('open');scrim.classList.remove('on')};
 $('openP').onclick=openP;$('closeP').onclick=closeP;scrim.onclick=closeP;
+const desk=()=>matchMedia('(min-width:900px)').matches;
+function syncHandle(){const shut=desk()?!!st.pc:!panel.classList.contains('open');$('handle').textContent=shut?'▶':'◀';$('app').classList.toggle('pc',!!st.pc)}
+$('handle').onclick=()=>{if(desk()){st.pc=!st.pc;saveLocal()}else openP();syncHandle()};
+panel.addEventListener('transitionend',()=>{const r=box.getBoundingClientRect();if(r.width!==W){const cx=W/2,cy=H/2;W=r.width;H=r.height;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);v.tx+=(W-cx*2)/2;apply()}});
+matchMedia('(min-width:900px)').addEventListener('change',syncHandle);
 const mini=t=>`<svg class="ic" viewBox="-15 -40 30 42" aria-hidden="true"><path d="${drop}" fill="${COL[t]}"/>${t==='m'?'<path d="M0-31l2.6 5.4 5.9.8-4.3 4.1 1 5.9L0-17.6-5.2-14.8-4.2-20.7-8.5-24.8-2.6-25.6Z" fill="#1a1a1a"/>':glyph(t,0,-23)}</svg>`;
 function renderPanel(){const q=$('q').value.trim().toLowerCase(),its=chItems();
  const mine=ITEMS.filter(i=>i.ch===st.ch),d=mine.filter(i=>done.has(i.id)).length;
@@ -481,7 +489,7 @@ async function push(){if(!ref)return;if(busy){dirty=true;return}busy=true;try{aw
   if(snap.exists&&!busy){done=new Set(snap.data().done||[]);saveLocal();render()}},()=>{})}catch(e){}})();
 
 new ResizeObserver(resize).observe(box);
-render();
+render();syncHandle();
 }
 </script>
 </body>
