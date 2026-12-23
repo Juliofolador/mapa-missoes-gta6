@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>Mapa de missões GTA VI</title>
-<meta name="claude:search" content="Mapa interativo de Leonida com as missões de GTA VI, no estilo de mapa de colecionáveis: painel lateral preto com os cinco capítulos, contador de feitas, botões Esconder tudo e Mostrar tudo e listas de missões principais, secundárias e perdíveis. Marcadores em gota amarelos, azuis e rosa; tocar numa missão feita a tira do mapa. Zoom com pinça e progresso salvo.">
+<meta name="claude:search" content="Mapa interativo de Leonida com as missões de GTA VI, no estilo de mapa de colecionáveis: painel lateral preto com os cinco capítulos, contador de feitas, botões Esconder tudo e Mostrar tudo e listas de missões principais, secundárias e perdíveis. Marcadores em gota amarelos, azuis e rosa; tocar numa missão feita a tira do mapa. Aba Extras com easter eggs, bancos, casas e garagens, meditação, mergulhos, pontos do WAiNK e armas grátis. Zoom com pinça e progresso salvo.">
 <meta name="theme-color" content="#0d0d0d">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bowlby+One+SC&family=Oswald:wght@500;600&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
@@ -23,7 +23,7 @@ aside{width:340px;flex:none;background:var(--p);display:flex;flex-direction:colu
 .box .st{font:600 13px Oswald,sans-serif;text-transform:uppercase;letter-spacing:.4px;color:#ddd}
 .x{position:absolute;top:-2px;left:-2px;width:34px;height:34px;border:0;background:#fff;color:#000;font:800 20px/1 Nunito;cursor:pointer;display:none}
 @media(max-width:899px){.x{display:block}}
-.chs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:0 10px 8px}
+.chs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin:0 10px 8px}
 .chs button{min-height:42px;border:1px solid var(--line);background:var(--p2);color:var(--tx);font:600 15px Oswald,sans-serif;cursor:pointer;border-radius:3px}
 .chs button[aria-selected=true]{background:#fff;color:#000;border-color:#fff}
 .sub{font-size:13px;color:var(--mut);text-align:center;margin:0 10px 8px;font-weight:700}
@@ -34,7 +34,7 @@ aside{width:340px;flex:none;background:var(--p);display:flex;flex-direction:colu
 .hs button{background:none;border:0;color:#fff;font:600 15px Oswald,sans-serif;text-transform:uppercase;letter-spacing:.6px;min-height:46px;cursor:pointer}
 .hs button:first-child{border-right:1px solid var(--line)}
 .hs button:active{background:#222}
-#cats{flex:1;overflow-y:auto;padding-bottom:12px}
+#scroll{flex:1;overflow-y:auto;padding-bottom:12px}
 .cat{border-bottom:1px solid #222}
 .ch{display:flex;align-items:center;gap:10px;padding:0 10px 0 12px;min-height:50px;cursor:pointer}
 .ch .ic{width:26px;height:30px;flex:none}
@@ -95,14 +95,14 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--main);outline-o
  <div class="box"><button class="x" id="closeP" aria-label="Fechar painel">✕</button><div class="st" style="color:#ffd65c;margin-bottom:4px">GTA VI · guia não oficial</div><h1 id="ptitle">Capítulo 1</h1><div class="st" id="pstats">Just Like Paradise | Feitas 0 de 0</div></div>
  <nav class="chs" id="chs" role="tablist"></nav>
  <div class="bar"><i id="pbar"></i></div>
- <div class="search"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" stroke="#aaa" stroke-width="2" fill="none"/><path d="M11 11l4 4" stroke="#aaa" stroke-width="2"/></svg><input id="q" type="search" placeholder="Busque missões" aria-label="Buscar missões"></div>
+ <div class="search"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" stroke="#aaa" stroke-width="2" fill="none"/><path d="M11 11l4 4" stroke="#aaa" stroke-width="2"/></svg><input id="q" type="search" placeholder="Busque missões e locais" aria-label="Buscar missões"></div>
  <div class="hs"><button id="hideAll">Esconder tudo</button><button id="showAll">Mostrar tudo</button></div>
- <div id="cats"></div>
+ <div id="scroll"><div id="cats"></div>
  <div class="opts">
   <label><input type="checkbox" id="showDone">Mostrar as feitas no mapa (apagadas)</label>
   <label><input type="checkbox" id="oldMap">Mapa em tom de pergaminho</label>
  </div>
- <div class="hint">Toque no pino para ver a missão. Marque como feita e ela some do mapa. Pinos ficam no bairro ou região da missão.<br><br><b>Guia não oficial de fã.</b> GTA VI é marca da Rockstar Games; este guia não tem ligação com a Rockstar. Mapa: pôster oficial "The Great State of Leonida" © Rockstar Games, usado sem fins comerciais.</div>
+ <div class="hint">Toque no pino para ver a missão. Marque como feita e ela some do mapa. Pinos ficam no bairro ou região da missão, não no ponto exato. A aba ★ traz locais, colecionáveis e segredos, reunidos de guias da internet. Contém spoilers.<br><br><b>Guia não oficial de fã.</b> GTA VI é marca da Rockstar Games; este guia não tem ligação com a Rockstar. Mapa: pôster oficial "The Great State of Leonida" © Rockstar Games, usado sem fins comerciais.</div></div>
 </aside>
 <main id="mapbox">
  <svg id="map" aria-label="Mapa de Leonida">
@@ -133,9 +133,10 @@ const AREAS={
  ambrosia:[499,439,'Ambrosia'],
  cana:[580,462,'Canavial ao norte de Belville'],
  millport:[593,282,'Millport'],
- sundown:[455,640,'Sundown Private Airfield (aprox.)'],
+ sundown:[614,406,'Sundown Private Airfield (Leonard County)'],
  grass:[405,818,'Grassrivers'],
- lakebonner:[548,590,'Lake Bonner (aprox.)'],
+ lakebonner:[640,444,'Lake Bonner, perto de Waning Sands (aprox.)'],
+ entrada:[548,590,'Rodovia de entrada de Vice City (aprox.)'],
  vcia:[520,690,'VCIA'],
  stockyard:[652,555,'Stockyard'],
  bayside:[647,582,'Bayside'],
@@ -248,10 +249,10 @@ const RAW=[
 ['c2m10',2,'m','Afternoon Delight','Afternoon Delight','Jason e Lucia','gellhorn',''],
 ['c2m11',2,'m','Checking Out','Checking Out','Jason e Lucia','motel','⛔ PONTO SEM VOLTA (porta do banheiro do quarto). ⚠ Escopeta na cama.'],
 ['c2s1',2,'s','Thrillbillies','Thrillbillies','Jason','mud','Jobs do Mud Club do Billy (continuam no cap. 3).'],
-['c2s2',2,'s','Twist Wrist','Twist Wrist','Jason','mud','Job opcional.'],
+['c2s2',2,'s','Twist Wrist','Twist Wrist','Jason','mud','Job do Billy. Alguns guias tratam Twist Wrist, Smash e Grab como uma missão só.'],
 ['c2s3',2,'s','Smash','Smash','Jason','gellhorn','Job opcional.'],
 ['c2s4',2,'s','Grab','Grab','Jason','gellhorn','Job opcional.'],
-['c2s5',2,'s','Veteran Hunted','Veteran Hunted','Jason','gellhorn','1º job de caça do Bret, depois de Coffee Break. Antes de Checking Out.'],
+['c2s5',2,'s','Veteran Hunted','Veteran Hunted','Jason','bret','1º job de caça do Bret, depois de Coffee Break. Antes de Checking Out.'],
 ['c2s6',2,'s','Carros do Moses (6)','Moses car jobs','Lucia','watkins','Watkins Auto Parts. Rende o Sultan do Moses.'],
 ['c2s7',2,'s','Check Out McKittrick Farm','Check Out McKittrick Farm','Jason','mckittrick','Folheto do Kyle no motel. Salve antes.'],
 ['c2s8',2,'s','Collect Chemicals for Kyle','Collect Chemicals for Kyle','Jason','leonard','Leonard County.'],
@@ -266,7 +267,7 @@ const RAW=[
 ['c2p8',2,'p','Dinheiro extra do Dr. Bill','Slam Dunk cash','Lucia','dunk','Revistar a pista em Slam Dunk.'],
 ['c2p9',2,'p','Escopeta na cama','Shotgun','Lucia','motel','Em Checking Out, antes da briga.'],
 // ===== CAPÍTULO 3 =====
-['c3m1',3,'m','Welcome to Vice City','Welcome to Vice City','Jason','lakebonner','Na rodovia de entrada de Vice City.'],
+['c3m1',3,'m','Welcome to Vice City','Welcome to Vice City','Jason','entrada','Na rodovia de entrada de Vice City.'],
 ['c3m2',3,'m',"Dealer's Choice","Dealer's Choice",'Jason','crosstown','Logo depois: post do 1010 no Snapmatic.'],
 ['c3m3',3,'m','Meet the Heders','Meet the Heders','Jason e Lucia','bayside',''],
 ['c3m4',3,'m','Dubious Provenance','Dubious Provenance','Jason e Lucia','bayside','Partes 2 e 3: confiar no Halifax e ligar de volta.'],
@@ -289,8 +290,8 @@ const RAW=[
 ['c3m21',3,'m','The Missing Link','The Missing Link','Lucia e Jason','watson','⚠ Duke 1922 dourada no chão da sala de fotos.'],
 ['c3m22',3,'m','Safe Word','Safe Word','Jason e Lucia','stockyard','⚠ Cofre do Gil: Kalinga .50 e $1.500.'],
 ['c3m23',3,'m','Cooties','Cooties','Jason e Lucia','crosstown',''],
-['c3m24',3,'m','Hidden Charges','Hidden Charges','Jason e Lucia','stockyard','Sala de planejamento do Raul.'],
 ['c3m25',3,'m','Bricked Up','Bricked Up','Jason e Lucia','bayside','⚠ Bolsa vermelha na mesa da 1ª sala ($3.500).'],
+['c3m24',3,'m','Hidden Charges','Hidden Charges','Jason e Lucia','stockyard','Sala de planejamento do Raul.'],
 ['c3m26',3,'m','The Cartel Heist','The Cartel Heist','Jason e Lucia','stockyard','⛔ PONTO SEM VOLTA (Go Now).'],
 ['c3s1',3,'s','Corridas do Yago','Yago street races','Jason','salton','Join a Street Race, Bumper to Bumper, Brother to Brother.'],
 ['c3s2',3,'s','Cellerica (Andy)','Andy strand','Lucia','cellerica','Pay the Cellerica Fee, Peach!, Read the Label.'],
@@ -298,10 +299,10 @@ const RAW=[
 ['c3s4',3,'s','Laboratórios Kitty Litter','Kitty Litter labs','Jason','salton','Do Tyrone.'],
 ['c3s5',3,'s','Lista de desejos do Randy (16 carros)',"Randy's Wish List",'Jason ou Lucia','oceanb',''],
 ['c3s6',3,'s','Joalherias do Yasmani',"Yasmani's Jewelry Jobs",'Jason e Lucia','littlecuba','Depois de Boobie Time.'],
-['c3s7',3,'s','Sisters of the Sea','Sisters of the Sea','Jason','oceanarium','Libertar a orca do Oceanário (Dodos Rising).'],
+['c3s7',0,'s','Sisters of the Sea','Sisters of the Sea','Jason','oceanarium','Libertar a orca do Oceanário (Dodos Rising).'],
 ['c3p1',3,'p','Race Against Yago','Race Against Yago','Jason','salton','No dia em que aparece a ampulheta.'],
 ['c3p2',3,'p','No Paws Clause (raposa)','No Paws Clause','Jason','crosstown','Miramar Drive, 21h às 4h. Se passar direto, some.'],
-['c3p3',3,'p','Post e murais do 1010 (5)','1010 Murals','Jason','crosstown','Snapmatic > Descobrir. Antes do Sinfrontera. Cheetah no Southside Storage.'],
+['c3p3',3,'p','Post do 1010 no Snapmatic','1010 Murals','Jason','crosstown','Abra o post no Snapmatic > Descobrir antes de fotografar os 5 murais; sem isso a foto não conta. Antes do Sinfrontera. Prêmio: Cheetah no Southside Storage (código 1010).'],
 ['c3p4',3,'p','Laptop da Vanessa / Pfister Growler','Vanessa laptop','Jason','bayside','Código 92665 na garagem da Del Rio Boulevard.'],
 ['c3p5',3,'p','Duke 1922 dourada','Monty\'s pistol','Lucia','watson','Em The Missing Link.'],
 ['c3p6',3,'p','Kalinga .50 do Gil + $1.500','Gil\'s safe','Jason','stockyard','Em Safe Word, os 3 estágios do cofre.'],
@@ -327,8 +328,8 @@ const RAW=[
 ['c4m14',4,'m','Too Much Baggage','Too Much Baggage','Jason','vcia',''],
 ['c4m15',4,'m','Adventures in Babysitting','Adventures in Babysitting','Jason','gloriana','Mansão do Andrés de León.'],
 ['c4m16',4,'m','Fresh Evidence','Fresh Evidence','Jason','crosstown',''],
-['c4m17',4,'m',"Child's Play","Child's Play",'Jason e Lucia','megamundo','Depois: ligação da Shayna.'],
 ['c4m18',4,'m','Power Play','Power Play','Jason e Lucia','salton','Faça Bad Driver! antes.'],
+['c4m17',4,'m',"Child's Play","Child's Play",'Jason e Lucia','megamundo','Depois: ligação da Shayna.'],
 ['c4m19',4,'m','Close Surveillance','Close Surveillance','Jason','oceanb',''],
 ['c4m20',4,'m','Delivery Method','Delivery Method','Jason','crosstown',''],
 ['c4m21',4,'m','Team Building','Team Building','Lucia','washington',''],
@@ -338,7 +339,7 @@ const RAW=[
 ['c4m25',4,'m','Sunset','Sunset','Jason e Lucia','washington','⛔ PONTO SEM VOLTA. Salve antes (recepção do Y Hotel).'],
 ['c4m26',4,'m','Starting from Zero','Starting from Zero','Jason e Lucia','laperle','Barcaça de lixo, logo após Sunset.'],
 ['c4s1',4,'s','Roubos a cofres de banco (8)',"That's Where the Money Is",'Jason e Lucia','oceanb','Yasmani, Café Orquídea. Depois de VCIA Takedown.'],
-['c4s2',4,'s','Entregas do Pilot Pete',"Pete's deliveries",'Jason','sundown','Pistas em Mariana, Kelly e Leonard.'],
+['c4s2',4,'s','The Last Mile: Passing the Torch','The Last Mile: Passing the Torch','Jason','sundown','1ª de cinco missões do Pilot Pete. Ele manda mensagem no cap. 4. ⚠ KZ-59 na sala dos fundos do hangar.'],
 ['c4s3',4,'s','Pitch de NFT do Eddie Acosta','Eddie Acosta','Jason','heathcliff',''],
 ['c4s4',4,'s','Mamba GTC do Randy','Randy\'s Mamba GTC','Jason','leaflinks','Mansão em Leaf Links.'],
 ['c4s5',4,'s','Carros grátis da Status Auto','Status Auto Imports','Jason','bayside','Logo no início do cap. 4.'],
@@ -358,10 +359,10 @@ const RAW=[
 ['c5m3',5,'m','VC Baby','VC Baby','Jason','gloriana','Cobertura do Giorgio.'],
 ['c5m4',5,'m','Doggie Bag','Doggie Bag','Lucia','gloriana',''],
 ['c5m5',5,'m','Operation Savage Glory','Operation Savage Glory','Jason e Lucia','retreat','Tequesta Retreat.'],
-['c5m6',5,'m','Protective Custody','Protective Custody','Jason e Lucia','downtown','⚠ Salvar em outro espaço antes (finais).'],
+['c5m6',5,'m','Protective Custody','Protective Custody','Jason e Lucia','downtown','⚠ Salvar em outro espaço antes: aqui se decide entre 8 finais. Melhor final: relação no máximo, os dois com perfil Professional, $2 milhões na Poupança, atirar no Méndez, escolher Swim for It e sair do carro sem arma.'],
 ['c5m7',5,'m','The End of the Road','The End of the Road','Jason e Lucia','keylento','Nas Keys.'],
 ['c5s1',5,'s','Strangers & Freaks','Strangers & Freaks','Jason e Lucia','leonida','Ícones roxos pós-créditos.'],
-['c5s2',5,'s',"Retest Freddie's Defenses","Retest Freddie's Defenses",'Jason','bunker','Bunker ao norte do Lake Leonida. Libera furacões.'],
+['c5s2',0,'s',"Retest Freddie's Defenses","Retest Freddie's Defenses",'Jason','bunker','Bunker ao norte do Lake Leonida. Invada o bunker uma vez e espere a mensagem do Freddie. Rende $10.000 e libera furacões.'],
 ['c5s3',5,'s','Hyde Island','Hyde Island','Jason','north','Caçada solo nas ilhas do norte.'],
 ['c5p1',5,'p','$2 milhões na Poupança','Family Savings','Jason e Lucia','downtown','Para o final que exige isso.'],
 ['c5p2',5,'p','Meet Abe (Proceed)','Unfinished Business','Jason e Lucia','downtown','⛔ PONTO SEM VOLTA: escritório do Abe.'],
@@ -369,29 +370,149 @@ const RAW=[
 ['x1',0,'p','Voz da criança no canavial','Cane field voice','Lucia','cana','Sozinha, 0h–4h do jogo, ao norte de Belville (entre Ambrosia e Waning Sands).'],
 ['x2',0,'p','2ª fala da criança','Cane field voice 2','Lucia','cana','Voltar 3 a 4 dias depois no jogo.']
 ];
-// Posição de cada pino (unidades do mapa), sempre em terra e sem sobrepor no mesmo capítulo
-const POS={"x1":[549.5,431.5],"x2":[545.9,436.3],"c1m1":[464.5,795.5],"c1m2":[525.5,930.5],"c1m3":[512.5,947.5],"c1m4":[461.5,1002.5],"c1m5":[504.5,959.5],"c1m6":[525.6,924.5],"c1m7":[474.5,990.5],"c1m8":[457.9,1007.3],"c1m9":[481.5,983.5],"c1m10":[487.5,976.5],"c1m11":[460.9,800.3],"c1m12":[508.9,952.3],"c1m13":[425.3,825.7],"c1m14":[521.0,937.4],"c1m15":[262.5,1022.5],"c1m16":[506.5,947.0],"c1m17":[515.9,936.0],"c1m18":[451.5,1011.5],"c1m19":[481.6,977.5],"c1m20":[509.7,942.2],"c1m21":[484.7,971.2],"c1m22":[614.5,614.5],"c1p1":[447.9,1016.3],"c1p2":[470.9,995.3],"c1p3":[490.5,971.3],"c1p4":[493.5,976.2],"c1p5":[797.5,639.5],"c1p6":[515.5,942.3],"c1p7":[496.5,970.5],"c1p8":[457.4,1012.7],"c1p9":[453.6,1017.1],"c1p10":[490.9,981.4],"c1p11":[458.5,795.0],"c1s1":[518.5,947.2],"c1s2":[515.9,952.4],"c1s3":[513.1,957.1],"c1s4":[510.8,936.8],"c1s5":[503.2,953.1],"c1s6":[502.7,942.9],"c1s7":[519.8,957.1],"c1s8":[486.7,984.9],"c1s9":[487.3,965.7],"c1s10":[498.0,978.9],"c1s11":[357.5,835.5],"c1s12":[497.6,954.9],"c1s13":[493.1,965.9],"c1s14":[492.2,987.6],"c1s15":[476.2,980.4],"c1s16":[483.1,988.9],"c1s17":[501.5,973.3],"c1s18":[473.3,985.3],"c2m1":[256.5,425.5],"c2m2":[252.9,430.3],"c2m3":[250.5,425.0],"c2m4":[253.7,420.2],"c2m5":[243.5,408.5],"c2m6":[239.9,413.3],"c2m7":[214.3,436.7],"c2m8":[259.5,420.3],"c2m9":[262.5,425.2],"c2m10":[237.5,408.0],"c2m11":[259.9,430.4],"c2p1":[257.1,435.1],"c2p2":[254.8,414.8],"c2p3":[264.4,418.1],"c2p4":[267.0,427.9],"c2p5":[247.2,431.1],"c2p6":[246.7,420.9],"c2p7":[231.5,397.5],"c2p8":[210.3,433.1],"c2p9":[260.7,414.3],"c2s1":[403.5,362.5],"c2s2":[399.9,367.3],"c2s3":[240.7,403.2],"c2s4":[246.5,403.3],"c2s5":[249.5,408.2],"c2s6":[261.5,451.5],"c2s7":[394.5,431.5],"c2s8":[591.5,415.5],"c2s9":[264.9,434.1],"c3m1":[517.5,559.5],"c3m2":[597.5,581.5],"c3m3":[616.5,551.5],"c3m4":[612.9,556.3],"c3m5":[568.5,757.5],"c3m6":[468.5,814.5],"c3m7":[528.5,635.5],"c3m8":[524.9,640.3],"c3m9":[522.5,635.0],"c3m10":[593.9,586.3],"c3m11":[591.5,581.0],"c3m12":[664.5,626.5],"c3m13":[610.5,551.0],"c3m14":[580.5,541.5],"c3m15":[594.7,576.2],"c3m16":[745.5,613.5],"c3m17":[576.5,702.5],"c3m18":[513.9,564.3],"c3m19":[600.5,576.3],"c3m20":[464.9,819.3],"c3m21":[357.5,835.5],"c3m22":[621.5,524.5],"c3m23":[603.5,581.2],"c3m24":[617.9,529.3],"c3m25":[613.7,546.2],"c3m26":[615.5,524.0],"c3p1":[525.7,630.2],"c3p2":[600.9,586.4],"c3p3":[598.1,591.1],"c3p4":[622.2,549.8],"c3p5":[353.9,840.3],"c3p6":[618.7,519.2],"c3p7":[614.8,540.8],"c3p8":[613.0,561.7],"c3p9":[747.5,517.5],"c3p10":[743.9,522.3],"c3p11":[624.5,519.3],"c3s1":[531.5,630.3],"c3s2":[556.5,471.5],"c3s3":[591.5,415.5],"c3s4":[534.5,635.2],"c3s5":[741.9,618.3],"c3s6":[563.5,626.5],"c3s7":[635.5,725.5],"c4m1":[616.5,551.5],"c4m2":[468.5,814.5],"c4m3":[747.5,517.5],"c4m4":[601.5,628.5],"c4m5":[489.5,659.5],"c4m6":[597.5,581.5],"c4m7":[576.5,702.5],"c4m8":[621.5,524.5],"c4m9":[617.9,529.3],"c4m10":[743.9,522.3],"c4m11":[741.5,517.0],"c4m12":[745.5,613.5],"c4m13":[615.5,524.0],"c4m14":[485.9,664.3],"c4m15":[686.5,739.5],"c4m16":[593.9,586.3],"c4m17":[547.5,659.5],"c4m18":[528.5,635.5],"c4m19":[741.9,618.3],"c4m20":[591.5,581.0],"c4m21":[744.7,512.2],"c4m22":[483.5,659.0],"c4m23":[750.5,512.3],"c4m24":[618.7,519.2],"c4m25":[753.5,517.2],"c4m26":[580.5,541.5],"c4p1":[562.5,251.5],"c4p2":[558.9,256.3],"c4p3":[531.5,770.5],"c4p4":[424.5,609.5],"c4p5":[576.9,546.3],"c4p6":[556.5,251.0],"c4p7":[574.5,541.0],"c4p8":[750.9,522.4],"c4p9":[597.9,633.3],"c4s1":[739.5,613.0],"c4s2":[420.9,614.3],"c4s3":[589.5,489.5],"c4s4":[665.5,483.5],"c4s5":[612.9,556.3],"c4s6":[595.5,628.0],"c5m1":[601.5,628.5],"c5m2":[597.9,633.3],"c5m3":[686.5,739.5],"c5m4":[682.9,744.3],"c5m5":[625.5,699.5],"c5m6":[595.5,628.0],"c5m7":[512.5,947.5],"c5p1":[598.7,623.2],"c5p2":[604.5,623.3],"c5s1":[419.5,529.5],"c5s2":[499.5,287.5],"c5s3":[486.5,111.5]};
+
+</script>
+<script>
+// Upgrade de 23/12/2026: secundárias que faltavam e aba Extras. Posições em pixels do pôster (1435 px de largura), por bairro ou região.
+const px=(x,y,n)=>[x*.5847+30.5,y*.5847+30.5,n];
+Object.assign(AREAS,{
+ bret:px(690,395,'Killtelligence, norte de Lummox County (aprox.)'),corsair:px(985,1500,'Corsair Key'),pelican:px(748,1488,'Pelican Valley'),cotton:px(735,1555,'Cottonmouth Lake'),
+ grayson:px(532,412,'Grayson'),protest:px(850,1262,'Estrada ao sul do VCIA'),belville:px(958,785,'Belville'),balsero:px(850,1003,'Balsero'),papa:px(1248,1120,'Parque na ponta sul de Ocean Beach'),
+ raceway:px(410,868,'Gellhorn Raceway (aprox.)'),bigpine:px(553,1262,'Big Pine'),capri:px(385,1060,'Capri'),southpoint:px(800,1520,'Southpoint Airfield (aprox.)'),kelly:px(600,760,'Kelly County (aprox.)'),
+ rockridge:px(951,998,'Rockridge'),saltonS:px(905,1112,'Sul de Salton'),ngell:px(442,625,'Norte de Port Gellhorn'),tallaloko:px(905,345,'Lake Tallaloko'),hardin:px(1122,500,'Little Hardin Island'),
+ capriN:px(405,1022,'Norte de Capri'),bonanza:px(688,262,'Bonanza'),vespucci:px(1140,978,'Vespucci Island'),washisl:px(1222,866,'Washington Island'),krak:px(1215,1325,'Mar perto de Gloriana Key'),leobay:px(540,1600,'Leonida Bay, mar aberto'),
+ hamletN:px(805,1325,'Norte de Hamlet (disputado)'),moreau:px(740,310,'Moreau'),gullet:px(715,1400,'Gullet Marsh, a oeste de Hamlet'),mariana:px(620,1400,'Mariana County (aprox.)'),ambN:px(790,655,'Norte de Ambrosia'),
+ hamletE:px(845,1405,'Leste de Hamlet'),belvW:px(905,790,'Oeste de Belville'),smooth:px(330,1140,'Banco de areia entre Capri e Belpoint'),buckskin:px(690,945,'Buckskin Swamp'),emerald:px(652,832,'Emerald Springs'),
+ canyon:px(548,570,'Manifest Canyon'),kalagaC:px(700,455,'Mount Kalaga, acima da mina'),kalagaF:px(790,400,'Mount Kalaga, noroeste de Tallaloko'),kalagaP:px(715,440,'Pico do Mount Kalaga'),vinewood:px(1135,660,'Vinewood Beach, a leste de Waning Sands'),
+ dN:px(815,1790,'Sul de Key Lento'),dE:px(740,1850,'Sudoeste de La Noche, rumo a Abismo Key'),dC:px(905,1720,'Sudeste de Key Lento'),dL:px(870,1745,'Ao lado de Cinco Torres'),dS:px(985,1770,'Leonida Straits, a leste'),dB:px(395,1330,'Mar perto de Bobcat Key'),dP:px(300,1170,'A sudoeste de Capri'),
+ allied:px(792,738,'Allied Crystal, Ambrosia')
+});
+RAW.push(
+['c1s19',1,'s','Search for the Skunk Ape','Search for the Skunk Ape','Jason ou Lucia (Kirk)','keylento',"Folheto do Skunk Ape em Key Lento, Grassrivers ou no Skeeter's Bar (Hamlet). Ligue e encontre o Kirk à noite, perto do Pelican River."],
+['c1s20',1,'s','Search for Tree Effigies','Search for Tree Effigies','Jason ou Lucia (Kirk)','pelican','Achar as 3 efígies nas árvores. À noite.'],
+['c1s21',1,'s','Help Kirk Find Mr. Mangrove','Help Kirk Find Mr. Mangrove','Lucia (Kirk)','cotton','À noite. Só termina do cap. 2 em diante.'],
+['c1s22',1,'s','The Final Flush','The Final Flush','Jason ou Lucia (Dr. Merle)','corsair',"Escaneie o pôster No Flushers no banheiro público com o WAiNK e responda TRUTH. Depois: Frank's Waffles, em Tequesta (código 00-00-02), e a estação de esgoto em Gloriana Key. Aumenta o fôlego de quem fizer."],
+['x3',0,'s','Scarlet Sun','Scarlet Sun','Jason ou Lucia (Scarlet)','grayson','Rua principal de Grayson. Aceite a leitura de aura e volte alguns dias depois.'],
+['x4',0,'s','Bring Out the Chimp','Bring Out the Chimp','Jason ou Lucia (Dodos Rising)','protest','Fale com os manifestantes. Laboratório de macacos perto do VCIA.'],
+['x5',0,'s','Twin Flames','Twin Flames','Jason ou Lucia (Dodos Rising)','watson','Fechar o fraturamento hidráulico em Watson Bay.'],
+['x6',0,'s','Dodo Rise','Dodo Rise','Lucia (Dodos Rising)','protest','Roubar um ovo do zoológico. Última da série; pino no local do protesto.'],
+['c2s10',2,'s',"Gellhorn's Missing Tourists","Gellhorn's Missing Tourists",'Jason ou Lucia (Alvan West)','motel','Leia os cartazes na recepção do motel e vá ao galpão a leste da oficina do Moses. Corpos: ferro-velho (carro rosa), trailer no norte da cidade e lago perto de Wild Hog Point.'],
+['c2s11',2,'s','Missing Person','Missing Person','Jason ou Lucia (Alvan West)','watkins','Volte ao galpão depois de achar os três corpos. Se for sozinho, a missão continua numa mina no norte.'],
+['c2s12',2,'s',"Collect Moses' Gift","Collect Moses' Gift",'Lucia','watkins','Depois das entregas de carros do Moses.'],
+['c2s13',2,'s',"Bret's Target Decks","Bret's Target Decks",'Jason','bret','15 desafios de caça, depois de Veteran Hunted. Contam para os 100%.'],
+['c3s8',3,'s','Mall Rats','Mall Rats','Jason (Billy)','mud','Job do Billy.'],
+['c3s9',3,'s','The Impaler','The Impaler','Jason (Billy)','mud','Tirar um carro do depósito de apreendidos.'],
+['c3s10',3,'s','Hometown Heroes','Hometown Heroes','Jason (Billy)','mud','Último job do Billy.'],
+['c3s11',3,'s','Maritime Dispute','Maritime Dispute','Jason (Kenton)','klkenton','Libera os mergulhos de Bobcat e Belpoint Strait.'],
+['c3s12',3,'s','Climbing the Cellerichain','Climbing the Cellerichain','Lucia (Andy)','belville','Primeira da Andy: entregas de produtos.'],
+['c3s13',3,'s','Puff Puff Pass','Puff Puff Pass','Lucia (Andy)','cellerica','Última da Andy: armazém dos Paper Boys.'],
+['c3s14',3,'s','Caixas eletrônicos do Yasmani','ATM Jobs','Jason ou Lucia','littlecuba','Alvos espalhados por Vice City, depois de Boobie Time.'],
+['c3s15',3,'s','Lojas de empréstimo do Yasmani','Payday Loan Jobs','Jason ou Lucia','littlecuba','São 7, depois de Credit Check. Contam para os 100%.'],
+['c3s16',3,'s','Steal the Gold Blammer','Steal the Gold Blammer','Jason ou Lucia (Yasmani)','littlecuba','Início aproximado.'],
+['c3s17',3,'s','Tail the Security Van','Tail the Security Van','Jason ou Lucia (Yasmani)','littlecuba','Seguir a van e observar o trajeto. Início aproximado.'],
+['c3s18',3,'s','Mansion Thrax','Mansion Thrax','Jason ou Lucia (Randy)','oceanb','Série do Randy. Pino na área do Randy.'],
+['c3s19',3,'s','Delivery Day','Delivery Day','Jason ou Lucia (Randy)','oceanb','Série do Randy. Pino na área do Randy.'],
+['c3s20',3,'s','Collect the Tempesta','Collect the Tempesta','Jason ou Lucia (Randy)','balsero','Garagem Domestic Timbers, ao terminar a série do Randy.'],
+['c3s21',3,'s','Spin On This','Spin On This','Jason (Tyrone)','salton','Depois dos laboratórios Kitty Litter.'],
+['c3s22',3,'s','The Unknown Stuntman','The Unknown Stuntman','Jason ou Lucia (Papa Audacity)','papa','Fale com o dublê de roupa branca.'],
+['c3s23',3,'s','Trial by Tire','Trial by Tire','Jason ou Lucia (Papa Audacity)','papa','2ª da série. Início aproximado.'],
+['c3s24',3,'s','Quit Your Job, Sell Your House','Quit Your Job, Sell Your House','Jason ou Lucia (Papa Audacity)','papa','3ª da série. Início aproximado.'],
+['c3s25',3,'s','AudaCity Stunts','AudaCity Stunts','Jason ou Lucia (Papa Audacity)','papa','4ª da série. Início aproximado.'],
+['c3s26',3,'s','Catching a Whale','Catching a Whale','Jason ou Lucia (Papa Audacity)','sundown','5ª da série.'],
+['c3s27',3,'s','The Audacity','The Audacity','Jason ou Lucia (Papa Audacity)','papa','Última da série, no Neo Paloma Apartments (local exato não encontrado).'],
+['c3s28',3,'s','Dicas de roubo do Dunk',"Dunk's Robbery Tips",'Jason ou Lucia','raceway','Início aproximado.'],
+['c3s29',3,'s','Bunkers do Presidente Russo',"President Russo's Bunkers",'Jason ou Lucia (Jose Bermudez)','littlecuba','Memorial em Little Cuba. Os bunkers ficam em Sharktooth Island e Big Pine.'],
+['c3s30',3,'s','Projeto Rumba','Project Rumba','Jason ou Lucia (Jose Bermudez)','bigpine','Quebra-cabeça de lavagem cerebral. Local aproximado.'],
+['c3s31',3,'s','Policiais de Capri (só com convite)','Capri Cops','Jason ou Lucia','capri','Início exato não encontrado.'],
+['c4s7',4,'s','The Last Mile: Backseat Pilot','The Last Mile: Backseat Pilot','Jason (Pilot Pete)','dunk','Sai do Wild Hog Airfield.'],
+['c4s8',4,'s',"Pete's Deliveries: Southpoint Airfield","Pete's Deliveries: Southpoint Airfield",'Jason (Pilot Pete)','southpoint','Começa em Mariana County.'],
+['c4s9',4,'s',"Pete's Deliveries: Avery Allen & Co.","Pete's Deliveries: Avery Allen & Co.",'Jason (Pilot Pete)','kelly','Começa em Kelly County.'],
+['c4s10',4,'s','Deliver Packages','Deliver Packages','Jason (Pilot Pete)','sundown','Último voo, em Leonard County.'],
+['c3p12',3,'p','Mural 1010: Loophole Architecture','1010 Mural','Jason','rockridge','Elevador do saguão até o terraço do Parlor Apartments. Fotografe o prédio redondo a oeste.'],
+['c3p13',3,'p','Mural 1010: Compliance Theater','1010 Mural','Jason','downtown','Suba a antena sul do terraço e fotografe o terraço de baixo.'],
+['c3p14',3,'p','Mural 1010: Extraction Service','1010 Mural','Jason','downtown','Elevador até o terraço; do canto noroeste, fotografe o terraço a oeste.'],
+['c3p15',3,'p','Mural 1010: Privatized Pains Socialized Gains','1010 Mural','Jason','oceanb','Calçada a noroeste do Effluvia Bar; pintura sob o estacionamento.'],
+['c3p16',3,'p','Mural 1010: You Signed the Terms & Conditions','1010 Mural','Jason','crosstown','Ao sul da estação de metrô de Crosstown. Espere o trem pintado parar.'],
+// ===== EXTRAS (aba ★) e=easter egg b=banco g=garagem/casa d=meditação k=mergulho w=WAiNK a=arma =====
+['e1',6,'e','Portal para a Vice City de 2002','Vice City Portal','Jason','keylento','Torre Badger: puxe a alavanca e aperte o botão ao lado da TV. Passe pelas 12 subestações LPL na ordem, sem viagem rápida nem troca de personagem: Downtown, Balsero, Key Lento, norte de Vice Beach, norte de Vice City, Port Gellhorn, Hamlet, Gloriana Key, oeste de Hamlet, leste de Port Gellhorn, Hamlet e Breakwater Quarry. Entre no Reator 2 da usina a leste de Hamlet, das 19h às 6h. Dá a camisa e a moto do Tommy Vercetti.'],
+['e2',6,'e','Luta contra Satanás','Circles of Hell','','ngell','Casa Circles of Hell. Vá sozinho entre 0h e 4h, fale com os metaleiros e olhe a fogueira.'],
+['e3',6,'e','Abdução por OVNI','UFO Abduction','','motel','Estrada perto do motel, à noite, do cap. 2 em diante.'],
+['e4',6,'e','Casa da nave espacial','Spaceship House','','ambrosia','Sente na cadeira do telhado à noite e espere.'],
+['e5',6,'e','Sala do ritual','Ritual Room','','tallaloko','Cabana à beira do lago. Código 7304.'],
+['e6',6,'e','Farol e navio fantasma','St. Lucia Lighthouse','','hardin','Suba o farol depois das 22h, ache o diário na casa e vá de barco para leste. Leve equipamento de mergulho.'],
+['e7',6,'e','Pentagrama de Capri','Capri Pentagram','','capriN','Galpão: coloque um corpo no pentagrama e queime o que levantar.'],
+['e8',6,'e','Hotel Marbelle assombrado','Marbelle Hotel','','crosstown','Porta lateral no beco e suba. Cofre do térreo: 955214.'],
+['e9',6,'e','Caranguejo gigante','Giant Crab','','pelican','Posto de pesquisa. Senha CLEAVES, cofre 0072, porta 0212.'],
+['e10',6,'e','Karen, a assassina','Killer Karen','','lakebonner','Depois da meia-noite, procure os corpos no bairro.'],
+['e11',6,'e','Caçada humana','Hyde Island Manhunt','','north','Ande sozinho pelas ilhas.'],
+['e12',6,'e','Cachorro no jet ski','Cool Dog','','leobay','Afaste-se da costa, fique sem barco e espere os latidos.'],
+['e13',6,'e','Carro de Martha e Lyle',"Martha & Lyle",'','bonanza','Carro num celeiro velho; revólver no porta-malas. A pistola da Martha fica na lareira de uma cabana em Moreau.'],
+['e14',6,'e','Carro do Paul Walker','Paul Walker Tribute','','vespucci','Carro verde na garagem de uma casa, no meio da ilha.'],
+['e15',6,'e','Apartamento e barco do Dexter',"Dexter's Apartment",'','washisl','Só para ver; não dá para entrar no apartamento.'],
+['e16',6,'e','Kraken','Kraken Wreck','','krak','Mergulhe até o fundo.'],
+['e17',6,'e','Casa de Natal','Christmas House','','keylento','Centro de Key Lento. Escaneie com o WAiNK.'],
+['e18',6,'e','Casa de Halloween','Halloween House','','capri','Escaneie com o WAiNK.'],
+['e19',6,'e','Ovo na torre de rádio','Literal Easter Egg','','hamletN','Suba uns 7 minutos, pegue o ovo no ninho e jogue com força total. Os guias discordam do local.'],
+['e20',6,'e','Elevador do Pennywise','Pennywise Elevator','','oceanb','Prédio Haymarket, tarde da noite: elevador com o balão vermelho. Horário disputado.'],
+['e21',6,'e','Bloco do Mario','Mario Block','','moreau','Pule no bloco nas ruínas; dá os bonés. Local disputado.'],
+['e22',6,'e','Scarface','Scarface','','oceanb','Apartamento, por volta do meio-dia. Local e horário disputados.'],
+['e23',6,'e','La Llorona','La Llorona','','bret','Dirija sozinho na estrada ao norte da loja do Bret, entre 1h e 4h. Citado por uma fonte só.'],
+['e24',6,'e','Anaconda e a influenciadora','Anaconda','','gullet','Pegue o celular ao lado da cobra. Citado por uma fonte só.']
+);
+{let n=0;const add=(t,nm,en,area,note)=>RAW.push([t+'x'+(++n),6,t,nm,en,'',area,note]);
+ const small='Banco pequeno. Abre depois de Credit Check (cap. 3).',big="Com cofre-forte. Abre depois de That's Where the Money Is (fim do cap. 4).";
+ for(const [b,a] of [['Fleeca','keylento'],['Shorefront','watson'],['Gibson Brothers','mariana'],['Lombank','peacock'],['Fleeca','peacock'],['Shorefront','downtown'],['Shorefront','rockridge'],['Lombank','bayside'],['Fleeca','washington'],['Lombank','oceanb'],['Fleeca','oceanb'],['Shorefront','oceanb'],['Druthers State Bank','leonard'],['Shorefront','ambrosia']])add('b',b,b,a,small);
+ for(const [b,a] of [['Fleeca','vcia'],['Fleeca','tequesta'],['Lombank','downtown'],['Fleeca','downtown'],['Lombank','oceanb'],['Lombank','oceanb'],['Fleeca','oceanb'],['Shorefront','oceanb']])add('b',b+' (cofre-forte)',b,a,big);
+ n=0;
+ for(const [g,a,o] of [
+ ['Casa do Jason','casa','Casa do cap. 1. Some no fim do capítulo.'],['Starlet Motel','motel','Casa do cap. 2. Some no fim do capítulo.'],['Apartamento do Boobie (201)','bayside','Casa do cap. 3. Some depois de The Cartel Heist.'],['Y Hotel, quarto 701','washington','Casa do cap. 4. Some no fim do capítulo.'],['Cobertura Pegassi Residences','retreat','Casa do cap. 5, depois de Operation Savage Glory.'],
+ ['Garagem Mitchell Auto Center','gellhorn','À venda por $5.000, depois de Daily Driver.'],['Garagem Persistence Road','belvW','À venda por $9.500, depois de Daily Driver.'],['Garagem 7th Avenue','salton','À venda por $15.000, depois de Daily Driver.'],["Garagem Store n' Bolt",'ambN','À venda por $21.000, depois de Daily Driver.'],['Garagem Wyatt Motors','allied','À venda por $27.000, depois de Daily Driver.'],['Garagem Vela Rota Drive','capri','À venda por $30.000, depois de Daily Driver.'],['Garagem Bonita Court','washisl','À venda por $42.500, depois de Daily Driver.'],['Garagem Atlantic Court','oceanb','À venda por $50.000, depois de Daily Driver.'],
+ ['Garagem Port Gellhorn Station','gellhorn','Grátis ao completar Daily Driver (cap. 2).'],['Garagem Thompson Court','oceanb','Grátis ao completar Company Cars (cap. 4).'],['Garagem NE 15th Street','stockyard','Grátis ao completar Operation Savage Glory (cap. 5).'],['Garagem Pegassi Residences','retreat','Grátis ao completar Operation Savage Glory (cap. 5).'],
+ ['Garagem secreta Del Rio Boulevard','laperle','Laptop do cap. 3, código 92665. Pfister Growler rosa.'],['Garagem secreta Southside Storage','saltonS','Depois dos 5 murais do 1010, código 1010. Cheetah.'],['Garagem secreta Domestic Timbers','balsero','Ao terminar a série do Randy. Tempesta.'],['Garagem secreta McClane','hamletE','Depois de Atenção indesejada. Ganado e pistola do Brian.'],['Garagem secreta Scuttlebutt Drive','keylento','Desafios de pesca do Cal. Phoenix.']])add('g',g,g,a,o);
+ n=0;const both='Vale com o Jason e com a Lucia.';
+ for(const [m,a,o] of [['Smooth Sand','smooth',both+' Vá de barco.'],['Swamp','buckskin','Deque de madeira. '+both],['Worn Stone','emerald','Camp Moonflower, perto do rio. '+both],['Red Rocks','canyon','Perto da ponte do trem. '+both],['Water Wheel','moreau','Ruínas da fábrica de papel. '+both],['Jutting Cliff','kalagaC',both],['Waterfall','kalagaF',both],['Seaside','vinewood',both],['Ascent','kalagaP','Só aparece depois de todos os outros.']])add('d','Meditação: '+m,m,a,o);
+ n=0;const d1='Depois de Island Dreams (cap. 1).',d2='Depois de limpar os dois primeiros mergulhos.',d3='Depois de Maritime Dispute (cap. 3).';
+ for(const [m,a,q,o] of [['Nuestra Señora de la Noche','dN',7,d1],['Nuestra Señora de la Ética Laxa','dE',5,d1],['Urca de Cinco Torres','dC',6,d2],['Nuestra Señora Lujuriosa','dL',6,d2],['Urca de Santa Sierra','dS',6,d2],['Bobcat','dB',6,d3],['Belpoint Strait','dP',5,d3]])add('k','Mergulho: '+m,m,a,q+' tesouros, $200 cada. '+o);
+ // WAiNK e armas: [nome, x, y, local] em pixels do pôster
+ let q=0;const spot=(t,a)=>{n=0;for(const [m,x,y,l,o] of a){const k='s'+(++q);AREAS[k]=px(x,y,l);add(t,m,m,k,o||'')}};
+ spot('w',[['Belville Topiary',958,820,'Sul de Belville'],['Fleeca Field',925,975,'Oeste de Rockridge'],['Gimme All Your Oil',1062,880,'Sul do Decor District'],['Catalan Blvd Garden',1055,945,'Bayside'],['FLAM Gummies',1075,1010,'Mar em frente à Panos Plaza'],['Sahara Arena',1058,1035,'Downtown'],['Dock Ring',1072,1060,'Píer de Downtown'],["IAA's Friends of Freedom",1050,1075,'Parque de Downtown'],['Downtown Periscope',1050,1090,'Parque de Downtown'],['Leonida Snow',1045,1105,"Mariner's Hwy com Catalan Blvd, Downtown"],['Pixel Fountain',985,1200,'Tequesta'],['Colossus',970,1300,'Peacock Bay'],['Courtland Park Stadium',1048,1275,'Catalan Key'],['Mermaid Display',1085,1245,'Galpão do Oceanarium'],['Aqua Stadium',1170,1285,'Costa de Gloriana Key'],['Big Entrance',1275,1215,'Dalton Island'],['Large Lure',1285,1140,'Ponta sul de Ocean Beach'],['Promotional Sand Vehicles',1292,1050,'Ocean Beach'],['Vice Museum of Art Sculpture',1275,930,'Sul de Washington Beach'],['Princess Robot Bubblegum Statue',1262,900,'Em frente ao Y Hotel'],['Neptune Rises',1180,940,'Embaixo da ponte da Flamingo Pkwy'],['Blanco Memorial',1150,1000,'Salton Memorial Island'],
+ ['TriAngler Sculpture',940,1570,'Sul de Corsair Key'],['Grassrivers Visitor Center Statue',640,1330,'Old Fort Rd, Grassrivers'],['Badger R&D Tower',880,1610,'Key Lento'],['Christmas House',850,1660,'Centro de Key Lento'],['Plunge Masters Deep Sea Chalet',800,1720,'Sul de Key Lento'],['The Wonder Whale',780,1740,'Sul de Key Lento'],['Fatal Incursion Plaque',750,1762,'Ponta sul de Key Lento'],['Abismo Key Carcass',620,1822,'Praia sul de Abismo Key'],['Thicc Herbie',640,1765,'Dirigível sobre Maroon Key'],['Derelict Spy Vessel',500,1715,'Permit Keys'],['Fingerpost',515,1690,'Maior ilha das Permit Keys'],['Beach Party Site',525,1735,'Permit Keys'],['Goose Key Carcass',375,1735,'Goose Key'],['Riquezas Keys Radome',275,1755,'Ilha mais ao sul das Riquezas'],['Desert Island Piano',560,1660,'Ilhota no raso (aprox.)'],['Vibrant Pond',700,1410,'Ilhas de Gullet Marsh'],['Dead Sharks',640,1530,'Ilha em Wetman Bay'],['Wetman Bay Carcass',655,1560,'Wetman Bay'],['NoFlusher Homestead',700,1595,'Ilha na costa de Grassrivers'],['Unidentified Animal Pen',590,1385,'Norte de Watson Bay'],['Pelican Valley Observation Tower',680,1360,'Ao norte do Paradise RV Park'],['Bobcat Key Experimental Home',430,1290,'Perto de Bobcat Key'],
+ ['Vice City Sign',700,1105,'Entre o aeroporto e Three Toe Lake'],['Buckskin Swamp Totem',680,960,'Buckskin Swamp'],['Camp Moonflower',660,810,'Emerald Springs Dr'],['Deserted Home',630,860,'Sudoeste de Emerald Springs'],['Selkie Hole',632,835,'Oeste de Emerald Springs'],['Sky Ride',670,845,'Emerald River'],["Tucker's Citrus Farms Water Tower",672,765,'Norte de Emerald Springs'],['Anti Sugar Residence',765,700,'Oeste de Ambrosia'],['Spaceship House',780,690,'Ambrosia'],['Old Goliath',755,650,'Noroeste de Ambrosia'],['Dino Golf',630,700,'Sul de Frogswater'],['Thrillbilly Mascot',600,665,'Oeste de Frogswater'],["Howe Dairy Farm's Big Udder",615,745,'Ao lado da CR 62'],['Monument Of Leonida',455,650,'Acima de Port Gellhorn'],['Gellhorn Fun Fair',405,720,'Port Gellhorn'],['Wild Hog Point Radar Base',330,755,'Wild Hog Point'],['Hovercraft Crash',145,860,'Sul das Sandbars'],['Belpoint Lighthouse',205,990,'Ponta de Belpoint'],['Halloween House',385,1050,'Centro de Capri'],['The Grand Turkey of Capri',420,1095,'Orla leste de Capri'],
+ ['Hoffman Observatory',700,530,'North Kelly County'],["Farmer Scrumpy's Apple Orchard",485,560,'Red Apple Orchard'],['Monument of Leonidan Supremacy',525,570,'Oeste de Manifest Canyon'],['Pet Cemetery',530,435,'Sul de Grayson'],['Fairy Lane',600,430,'Floresta de Lummox (aprox.)'],['Grayson Assembly',535,405,'Centro de Grayson'],['C0-B8 Debris',500,300,'Featherstone Islands'],['C0-B8 Fairing',550,295,'Featherstone Islands'],['Wreck of the Meerwunder',490,330,'Featherstone Islands'],['Chariot to Valhalla',620,400,'Rockledge Rd (aprox.)'],['Lovers Lookout',610,470,'Sudoeste do Mount Kalaga'],['Imperial Spanish Ruins',620,440,'Oeste do Mount Kalaga'],['Grayson Cairns',565,385,'Perto de Grayson (aprox.)'],['Kalaga Lookout',680,460,'Mount Kalaga (aprox.)'],['Fossilized Prints',705,320,'Sudoeste de Moreau'],['Lawton Co. Paper Mill',715,330,'Sudoeste de Moreau'],['C0-B8 Engine',670,305,'Perto da MacAlister Gold Mine'],['Bonanza Giant',690,265,'Sul de Bonanza'],["Outlaw's Cabin",760,360,'Montanhas de Lummox (aprox.)'],['Junkyard T-Rex',850,330,'Sassafrass Rd (aprox.)'],['Tallaloko Amphitheater',900,350,'Lake Tallaloko'],['Intriguing Substance',930,340,'Sul de East Lummox County'],['Mother Rushwood',960,450,'Millport'],['Unidentified Building',1110,545,'Sul de Little Hardin Island'],['St. Lucia Lighthouse',1140,450,'Little Hardin Island']]);
+ spot('a',[['Drug Mule KZ-59',310,1650,'Mar ao norte das Riquezas Keys','Num barco afundado. Leve equipamento de mergulho.'],['Smuggler Gorse 425',500,1700,'Permit Keys','Ao lado de um barco de contrabando.'],['Assassin Nipper .38',530,1745,'Sudeste das Permit Keys','No barco, sob a escotilha do piso.'],['Gun Nut SMS-01 (Keys)',870,1640,'Praia de Key Lento (aprox.)','Casa do Gun Nut.'],['Unpacked Comshot 12',850,1625,'Noroeste de Key Lento','Atrás da porta do banheiro de cima.'],['Kingfishers W-22',700,1530,'Fishing Shacks, Wetman Bay','Operação ilegal.'],['Kingfishers Akulus',730,1530,'Sunrise RV Park','Operação ilegal ao norte do Cottonmouth Lake. Código 6769.'],['Crabshack VF5',752,1480,'Pelican Valley','Posto de pesquisa: CLEAVES, 0072 e porta 0212.'],['Swamp Bait Akulus',740,1440,'Sudoeste de Hamlet','Fundo do pântano, perto de uma cabana.'],["Kingfisher's Laird 350",725,1410,'Manatee Motel, Gullet Marsh','Quarto com a porta aberta.'],['La Polilla Negra KZ-59',580,1420,'Palmer Fishing Warehouse, Watson Bay','Operação ilegal.'],['Hostile Super400',620,1350,'Mill Station Radar Base, Grassrivers','Operação ilegal.'],['Double Cross Vatra',400,1290,'Mar a oeste de Bobcat Key','Embaixo do naufrágio.'],["Donnie's Knife",560,1290,'Sudoeste de Big Pine',''],["Soldier's Combat Knife",420,1240,'Praia de Bobcat Key','Perto de um tanque submerso.'],['Cold War 556',545,1255,'Bunker em Big Pine','Segundo bunker, código 085355.'],['Chronic Vatra',560,1130,'Norte de Mariana County (aprox.)','Industrial Weed Grow.'],['Turnt Nipper .38',395,1180,'Perto de Bobcat Bight','Atire nas cordas do parapente preso na árvore.'],
+ ['Marabunta Grande Hobo',830,1460,'Sul de Hamlet','Prédio industrial perto da rodovia.'],['Marabunta Grande KZ-59',800,1400,'Nova Auto Junkyard, Hamlet','Código 7777.'],['PTT Youngin$ K17',905,1270,'Kamar Devon Community Center','Sudeste do aeroporto.'],['Cockroach Xtreme 556',975,1180,'Sunrise Motel, Tequesta','Garagem no pátio, atrás do papel higiênico.'],['Cargo H&L .38',1180,1125,'Port Vice City','Contêiner Scoop na área de carga.'],['Mercenary LMG 6',1195,1130,'Port Vice City','Mesmo contêiner da Cargo H&L .38.'],['Little Friend W-10',1240,1040,'Sunlite Motel, Ocean Beach','Quarto no segundo andar.'],['Quarter Mile ES9',1135,1070,'Chatfield Storage, Waxman Island','Operação ilegal.'],['Zodiac Nipper .38',1255,1060,'Ocean Beach Lab','Operação ilegal.'],['FIB SM-69',1225,820,'Norte de Vice Beach','Terraço de um arranha-céu.'],['Internal Affairs FF-SR',1235,830,'Norte de Vice Beach','Terraço à esquerda do salto Crimson Palms.'],['IAA SMS-01',1270,890,'Aichi Condominiums, Washington Beach','No terraço.'],['Kingpin Heathen',1140,975,'Vespucci Island','Operação ilegal, na parede.'],['San4San K17',985,935,"Janjak's Garage, La Perle",'Código 4444.'],['San4San KZ-59',945,970,"Janjak's Garage, leste do Fleeca Field",'Operação ilegal.'],['Chromium W-10',1000,920,'La Perle Trap House','Operação ilegal.'],['San4San Gorse 425',935,1010,'Parlor Apartments, Rockridge','Operação ilegal.'],['Guardia Brothers FRA',985,1060,'Casa Guardia, Little Cuba','Código 1965.'],['Guardia Brothers VF5',945,1060,'Casa Guardia, Little Cuba','Código 1965.'],['GRX 556',850,990,'Leonida Carrier Warehouse, Balsero','Código 9256.'],
+ ['Convict Kalinga .50',580,900,'Kelly County (aprox.)','Em frente à loja Boiled Peanuts.'],["Explorer's Knife",560,650,'Kelly County (aprox.)','Perto dos fragmentos do meteorito.'],['Buntosaurus Bat',635,710,'Em frente ao Dino Golf','Perto da rodovia.'],['Hellspawn Comshot 12',650,580,'Noroeste do Thrillbilly Mud Club','Perto de um acampamento.'],['Gun Nut SMS-01 (Ambrosia)',775,710,'Ambrosia','Casa do Gun Nut, ao sul da casa da nave.'],['Final Chapter KVGA-12',800,720,'Irons Building Supply, Ambrosia','Operação ilegal.'],['Final Chapter Shortstraw',785,740,'Hog Stars Garage, Ambrosia','Suba no telhado em frente e use a escotilha.'],['Stoner K17 MCD',800,660,'Big Day Motel, Ambrosia','Quarto 115, código 4242.'],['Kolt & Associates 556',430,720,'Stash House, Port Gellhorn','Operação ilegal.'],['Kolt & Associates Vatra',440,735,'Stash House, Port Gellhorn','Operação ilegal.'],['Clunker 556',425,760,'Perto do Brooks Boatworks, Port Gellhorn','Escritório no andar de cima.'],['Scrapper VF5C',435,690,'La Cascara Motel, Port Gellhorn','Código 6969.'],['Couch Potato Mustang .357',445,660,'Tanglewood Lane, Port Gellhorn','Atire nas cordas do sofá pendurado.'],['Gutterball Moreland 850',430,680,'Kingpin Bowling, Port Gellhorn','Código 0300, mesa de sinuca.'],
+ ['Conspiracist Type 9 SMG',840,1020,'Balsero','Arsenal embaixo de um trailer, a sudoeste do Griffin Shooting Range.'],['Black Eagle Import Kalinga',860,1010,'Black Eagle Warehouse, Balsero','Códigos 031462 e 789987 (escritório).'],['Throttler Verro',960,750,'Farm Fix Meth Lab, norte de Belville','Código 2121. Escotilha no telhado.'],['Ride Free H&L .38',890,760,'Biker Hideout, Leonard County','Código 1982.'],["President Russo's Pistol",1125,600,'Praia a nordeste de Waning Sands',''],
+ ['The Patriarch DRX',785,430,'Kalaga Reservoir (aprox.)','Carro submerso.'],["Twin's Laird 350",825,420,'Leste do Kalaga Reservoir (aprox.)','Embaixo da plataforma de caça.'],['Tallaloko Knife',930,365,'Evergreen Cabin, Lake Tallaloko','Segundo andar.'],['Redneck W-22',745,280,'Margem norte do rio Moreau','Vagão amarelo abandonado.'],['Deadringer 1922 Pistols',760,310,'Margem sul do rio Moreau','Dentro de um trailer.'],["Martha's 1922 Pistol",735,320,'Cabana abandonada, Moreau','Na lareira.'],["Lyle's H&L .38",680,250,'Celeiro em Bonanza','No porta-malas.'],['Dirty Drifter',700,240,'Bonanza','Porta-malas do carro azul no deslizamento.'],['Shark Knife',745,150,'Extremo norte de Lummox','Vala submarina ao lado da gaiola.']]);
+}
+
+</script>
+<script>
+// Posição de cada pino (unidades do mapa)
+const POS={"x1":[549.5,431.5],"x2":[545.9,436.3],"c1m1":[464.5,795.5],"c1m2":[525.5,930.5],"c1m3":[512.5,947.5],"c1m4":[461.5,1002.5],"c1m5":[504.5,959.5],"c1m6":[525.6,924.5],"c1m7":[474.5,990.5],"c1m8":[457.9,1007.3],"c1m9":[481.5,983.5],"c1m10":[487.5,976.5],"c1m11":[460.9,800.3],"c1m12":[508.9,952.3],"c1m13":[425.3,825.7],"c1m14":[521.0,937.4],"c1m15":[262.5,1022.5],"c1m16":[506.5,947.0],"c1m17":[515.9,936.0],"c1m18":[451.5,1011.5],"c1m19":[481.6,977.5],"c1m20":[509.7,942.2],"c1m21":[484.7,971.2],"c1m22":[614.5,614.5],"c1p1":[447.9,1016.3],"c1p2":[470.9,995.3],"c1p3":[490.5,971.3],"c1p4":[493.5,976.2],"c1p5":[797.5,639.5],"c1p6":[515.5,942.3],"c1p7":[496.5,970.5],"c1p8":[457.4,1012.7],"c1p9":[453.6,1017.1],"c1p10":[490.9,981.4],"c1p11":[458.5,795.0],"c1s1":[518.5,947.2],"c1s2":[515.9,952.4],"c1s3":[513.1,957.1],"c1s4":[510.8,936.8],"c1s5":[503.2,953.1],"c1s6":[502.7,942.9],"c1s7":[519.8,957.1],"c1s8":[486.7,984.9],"c1s9":[487.3,965.7],"c1s10":[498.0,978.9],"c1s11":[357.5,835.5],"c1s12":[497.6,954.9],"c1s13":[493.1,965.9],"c1s14":[492.2,987.6],"c1s15":[476.2,980.4],"c1s16":[483.1,988.9],"c1s17":[501.5,973.3],"c1s18":[473.3,985.3],"c2m1":[256.5,425.5],"c2m2":[252.9,430.3],"c2m3":[250.5,425.0],"c2m4":[253.7,420.2],"c2m5":[243.5,408.5],"c2m6":[239.9,413.3],"c2m7":[214.3,436.7],"c2m8":[259.5,420.3],"c2m9":[262.5,425.2],"c2m10":[237.5,408.0],"c2m11":[259.9,430.4],"c2p1":[257.1,435.1],"c2p2":[254.8,414.8],"c2p3":[264.4,418.1],"c2p4":[267.0,427.9],"c2p5":[247.2,431.1],"c2p6":[246.7,420.9],"c2p7":[231.5,397.5],"c2p8":[210.3,433.1],"c2p9":[260.7,414.3],"c2s1":[403.5,362.5],"c2s2":[399.9,367.3],"c2s3":[240.7,403.2],"c2s4":[246.5,403.3],"c2s6":[261.5,451.5],"c2s7":[394.5,431.5],"c2s8":[591.5,415.5],"c2s9":[264.9,434.1],"c3m1":[517.5,559.5],"c3m2":[597.5,581.5],"c3m3":[616.5,551.5],"c3m4":[612.9,556.3],"c3m5":[568.5,757.5],"c3m6":[468.5,814.5],"c3m7":[528.5,635.5],"c3m8":[524.9,640.3],"c3m9":[522.5,635.0],"c3m10":[593.9,586.3],"c3m11":[591.5,581.0],"c3m12":[664.5,626.5],"c3m13":[610.5,551.0],"c3m14":[580.5,541.5],"c3m15":[594.7,576.2],"c3m16":[745.5,613.5],"c3m17":[576.5,702.5],"c3m19":[600.5,576.3],"c3m20":[464.9,819.3],"c3m21":[357.5,835.5],"c3m22":[621.5,524.5],"c3m23":[603.5,581.2],"c3m24":[617.9,529.3],"c3m25":[613.7,546.2],"c3m26":[615.5,524.0],"c3p1":[525.7,630.2],"c3p2":[600.9,586.4],"c3p3":[598.1,591.1],"c3p4":[622.2,549.8],"c3p5":[353.9,840.3],"c3p6":[618.7,519.2],"c3p7":[614.8,540.8],"c3p8":[613.0,561.7],"c3p9":[747.5,517.5],"c3p10":[743.9,522.3],"c3p11":[624.5,519.3],"c3s1":[531.5,630.3],"c3s2":[556.5,471.5],"c3s3":[591.5,415.5],"c3s4":[534.5,635.2],"c3s5":[741.9,618.3],"c3s6":[563.5,626.5],"c3s7":[635.5,725.5],"c4m1":[616.5,551.5],"c4m2":[468.5,814.5],"c4m3":[747.5,517.5],"c4m4":[601.5,628.5],"c4m5":[489.5,659.5],"c4m6":[597.5,581.5],"c4m7":[576.5,702.5],"c4m8":[621.5,524.5],"c4m9":[617.9,529.3],"c4m10":[743.9,522.3],"c4m11":[741.5,517.0],"c4m12":[745.5,613.5],"c4m13":[615.5,524.0],"c4m14":[485.9,664.3],"c4m15":[686.5,739.5],"c4m16":[593.9,586.3],"c4m17":[547.5,659.5],"c4m18":[528.5,635.5],"c4m19":[741.9,618.3],"c4m20":[591.5,581.0],"c4m21":[744.7,512.2],"c4m22":[483.5,659.0],"c4m23":[750.5,512.3],"c4m24":[618.7,519.2],"c4m25":[753.5,517.2],"c4m26":[580.5,541.5],"c4p1":[562.5,251.5],"c4p2":[558.9,256.3],"c4p3":[531.5,770.5],"c4p5":[576.9,546.3],"c4p6":[556.5,251.0],"c4p7":[574.5,541.0],"c4p8":[750.9,522.4],"c4p9":[597.9,633.3],"c4s1":[739.5,613.0],"c4s3":[589.5,489.5],"c4s4":[665.5,483.5],"c4s5":[612.9,556.3],"c4s6":[595.5,628.0],"c5m1":[601.5,628.5],"c5m2":[597.9,633.3],"c5m3":[686.5,739.5],"c5m4":[682.9,744.3],"c5m5":[625.5,699.5],"c5m6":[595.5,628.0],"c5m7":[512.5,947.5],"c5p1":[598.7,623.2],"c5p2":[604.5,623.3],"c5s1":[419.5,529.5],"c5s2":[499.5,287.5],"c5s3":[486.5,111.5],"c2s5":[403.4,231.0],"c3m18":[609.5,413.5],"c4s2":[583.5,375.5],"c4p4":[579.9,380.3],"c1s19":[500.5,948.5],"c1s20":[437.4,870.0],"c1s21":[429.6,898.4],"c1s22":[575.8,874.7],"c2s10":[250.9,436.1],"c2s11":[257.9,456.3],"c2s12":[255.5,451.0],"c2s13":[399.8,235.7],"c3s8":[403.5,362.5],"c3s9":[399.9,367.3],"c3s10":[397.5,362.0],"c3s11":[481.5,983.5],"c3s12":[560.1,459.0],"c3s13":[552.9,476.3],"c3s14":[559.9,631.3],"c3s15":[557.5,626.0],"c3s16":[560.7,621.2],"c3s17":[566.5,621.3],"c3s18":[739.5,613.0],"c3s19":[742.7,608.2],"c3s20":[497.0,586.5],"c3s21":[531.9,640.4],"c3s22":[729.7,654.9],"c3s23":[723.7,654.4],"c3s24":[726.9,649.5],"c3s25":[732.7,649.7],"c3s26":[583.5,375.5],"c3s27":[735.7,654.6],"c3s28":[239.7,507.5],"c3s29":[569.5,626.2],"c3s30":[323.3,737.9],"c3s31":[225.1,619.8],"c4s7":[214.5,435.5],"c4s8":[467.8,888.7],"c4s9":[350.8,444.4],"c4s10":[577.5,375.0],"c3p12":[556.0,583.5],"c3p13":[601.5,628.5],"c3p14":[597.9,633.3],"c3p15":[748.5,608.3],"c3p16":[595.8,570.8],"e1":[512.5,947.5],"e2":[258.4,365.4],"e3":[256.5,425.5],"e4":[468.5,408.5],"e5":[529.2,201.7],"e6":[659.4,291.1],"e7":[236.8,597.6],"e8":[597.5,581.5],"e9":[437.4,870.0],"e10":[609.5,413.5],"e11":[486.5,111.5],"e12":[315.7,935.5],"e13":[402.3,153.2],"e14":[666.6,571.8],"e15":[714.5,506.4],"e16":[710.4,774.7],"e17":[511.5,952.2],"e18":[225.1,619.8],"e19":[470.7,774.7],"e20":[745.5,613.5],"e21":[432.7,181.3],"e22":[744.5,618.2],"e23":[403.4,231.0],"e24":[418.1,818.6],"bx1":[508.1,949.5],"bx2":[357.5,835.5],"bx3":[362.5,818.6],"bx4":[568.5,757.5],"bx5":[567.5,762.2],"bx6":[601.5,628.5],"bx7":[556.0,583.5],"bx8":[616.5,551.5],"bx9":[747.5,517.5],"bx10":[741.1,615.5],"bx11":[741.3,611.1],"bx12":[745.0,608.7],"bx13":[591.5,415.5],"bx14":[467.5,413.2],"bx15":[489.5,659.5],"bx16":[576.5,702.5],"bx17":[600.5,633.2],"bx18":[597.1,630.5],"bx19":[749.1,610.3],"bx20":[750.2,614.5],"bx21":[748.9,618.4],"bx22":[737.1,613.8],"gx1":[487.5,976.5],"gx2":[255.5,430.2],"gx3":[612.9,554.7],"gx4":[746.5,522.2],"gx5":[625.5,699.5],"gx6":[243.5,408.5],"gx7":[529.2,461.9],"gx8":[528.5,635.5],"gx9":[461.9,383.0],"gx10":[463.1,431.5],"gx11":[224.1,624.5],"gx12":[713.5,511.0],"gx13":[740.0,607.1],"gx14":[242.5,413.2],"gx15":[747.1,605.3],"gx16":[621.5,524.5],"gx17":[624.5,704.2],"gx18":[580.5,541.5],"gx19":[529.2,650.2],"gx20":[497.0,586.5],"gx21":[494.1,821.5],"gx22":[508.3,945.1],"dx1":[193.0,666.6],"dx2":[403.4,552.5],"dx3":[381.2,486.5],"dx4":[320.4,333.3],"dx5":[431.7,186.0],"dx6":[409.3,266.0],"dx7":[461.9,233.9],"dx8":[663.6,385.9],"dx9":[418.1,257.3],"kx1":[476.5,1046.6],"kx2":[432.7,1081.7],"kx3":[529.2,1005.7],"kx4":[508.7,1020.3],"kx5":[575.9,1034.9],"kx6":[231.0,777.7],"kx7":[175.4,684.1],"wx1":[560.1,479.5],"wx2":[540.8,570.1],"wx3":[621.0,514.5],"wx4":[617.7,556.0],"wx5":[628.6,590.5],"wx6":[618.6,605.2],"wx7":[626.8,619.8],"wx8":[613.9,628.6],"wx9":[613.9,637.3],"wx10":[611.0,646.1],"wx11":[572.4,702.1],"wx12":[563.6,760.6],"wx13":[612.8,745.5],"wx14":[634.4,728.0],"wx15":[684.1,751.3],"wx16":[745.5,710.4],"wx17":[751.3,666.6],"wx18":[755.4,613.9],"wx19":[745.5,543.8],"wx20":[737.9,526.2],"wx21":[689.9,549.6],"wx22":[672.4,584.7],"wx23":[549.6,918.0],"wx24":[374.2,777.7],"wx25":[514.5,941.4],"wx26":[497.0,970.6],"wx27":[467.8,1005.7],"wx28":[456.1,1017.4],"wx29":[438.5,1030.2],"wx30":[362.5,1065.3],"wx31":[374.2,1032.0],"wx32":[292.4,1002.8],"wx33":[301.1,988.1],"wx34":[307.0,1014.5],"wx35":[219.3,1014.5],"wx36":[160.8,1026.1],"wx37":[327.4,970.6],"wx38":[409.3,824.4],"wx39":[374.2,894.6],"wx40":[383.0,912.1],"wx41":[409.3,932.6],"wx42":[345.0,809.8],"wx43":[397.6,795.2],"wx44":[251.4,754.3],"wx45":[409.3,646.1],"wx46":[397.6,561.3],"wx47":[385.9,473.6],"wx48":[368.4,502.8],"wx49":[369.5,488.2],"wx50":[391.7,494.1],"wx51":[392.9,447.3],"wx52":[447.3,409.3],"wx53":[456.1,403.4],"wx54":[441.4,380.1],"wx55":[368.4,409.3],"wx56":[350.8,388.8],"wx57":[359.6,435.6],"wx58":[266.0,380.1],"wx59":[236.8,421.0],"wx60":[193.0,441.4],"wx61":[84.8,502.8],"wx62":[119.9,578.9],"wx63":[225.1,613.9],"wx64":[245.6,640.2],"wx65":[409.3,309.9],"wx66":[283.6,327.4],"wx67":[307.0,333.3],"wx68":[309.9,254.3],"wx69":[350.8,251.4],"wx70":[312.8,236.8],"wx71":[292.4,175.4],"wx72":[321.6,172.5],"wx73":[286.5,193.0],"wx74":[362.5,233.9],"wx75":[356.7,274.8],"wx76":[362.5,257.3],"wx77":[330.4,225.1],"wx78":[397.6,269.0],"wx79":[412.2,187.1],"wx80":[418.1,193.0],"wx81":[391.7,178.3],"wx82":[405.0,156.8],"wx83":[444.4,210.5],"wx84":[497.0,193.0],"wx85":[526.2,204.6],"wx86":[543.8,198.8],"wx87":[561.3,263.1],"wx88":[649.0,318.7],"wx89":[666.6,263.1],"ax1":[181.3,964.8],"ax2":[292.4,994.0],"ax3":[309.9,1020.3],"ax4":[508.7,958.9],"ax5":[497.0,950.1],"ax6":[409.3,894.6],"ax7":[426.8,894.6],"ax8":[439.7,865.4],"ax9":[432.7,842.0],"ax10":[423.9,824.4],"ax11":[339.1,830.3],"ax12":[362.5,789.3],"ax13":[233.9,754.3],"ax14":[327.4,754.3],"ax15":[245.6,725.0],"ax16":[318.7,733.8],"ax17":[327.4,660.7],"ax18":[231.0,689.9],"ax19":[485.3,853.7],"ax20":[467.8,818.6],"ax21":[529.2,742.6],"ax22":[570.1,689.9],"ax23":[689.9,657.8],"ax24":[698.7,660.7],"ax25":[725.0,608.1],"ax26":[663.6,625.6],"ax27":[733.8,619.8],"ax28":[716.3,479.5],"ax29":[722.1,485.3],"ax30":[742.6,520.4],"ax31":[666.4,567.7],"ax32":[575.9,546.7],"ax33":[552.5,567.2],"ax34":[584.7,537.9],"ax35":[546.7,590.5],"ax36":[575.9,619.8],"ax37":[552.5,619.8],"ax38":[497.0,578.9],"ax39":[339.1,526.2],"ax40":[327.4,380.1],"ax41":[371.3,415.1],"ax42":[380.1,339.1],"ax43":[453.1,415.1],"ax44":[467.8,421.0],"ax45":[459.0,432.7],"ax46":[467.8,385.9],"ax47":[251.4,421.0],"ax48":[259.5,428.9],"ax49":[248.5,444.4],"ax50":[254.3,403.4],"ax51":[260.2,385.9],"ax52":[251.4,397.6],"ax53":[491.1,596.4],"ax54":[502.8,590.5],"ax55":[561.3,438.5],"ax56":[520.4,444.4],"ax57":[657.8,350.8],"ax58":[459.0,251.4],"ax59":[482.4,245.6],"ax60":[543.8,213.4],"ax61":[435.6,163.7],"ax62":[444.4,181.3],"ax63":[428.5,189.1],"ax64":[397.6,146.2],"ax65":[409.3,140.3],"ax66":[435.6,87.7],"x3":[311.1,240.9],"x4":[497.0,737.9],"x5":[351.5,835.0],"x6":[493.4,742.7]};
+
 </script>
 <script>
 {
-const CH=[[1,'Just Like Paradise'],[2,'Paradise Lost'],[3,'Tits Ass Drug Money'],[4,'Vice City, Baby'],[5,'Top of the World, Ma']];
-const CAT=[['m','Missões principais','#ffd65c'],['s','Missões secundárias','#7fc0ff'],['p','Perdíveis','#ff9cbb']];
-const COL={m:'#ffd65c',s:'#7fc0ff',p:'#ff9cbb'},TN={m:'Missão principal',s:'Secundária / atividade',p:'Perdível'};
+const CH=[[1,'Just Like Paradise'],[2,'Paradise Lost'],[3,'Tits Ass Drug Money'],[4,'Vice City, Baby'],[5,'Top of the World, Ma'],[6,'Locais e segredos']];
+const CAT=[['m','Missões principais','#ffd65c'],['s','Missões secundárias','#7fc0ff'],['p','Perdíveis','#ff9cbb'],['e','Easter eggs','#cba6ff'],['b','Bancos','#8fe39b'],['g','Casas e garagens','#ffb27a'],['d','Pontos de meditação','#7ae0d0'],['k','Mergulhos do Kenton','#9fb4ff'],['w','Pontos do WAiNK','#f2f2f2'],['a','Armas grátis','#ff8a80']];
+const typesOf=c=>c===6?'ebgdkwa':'msp',chName=c=>c===6?'Extras':'Capítulo '+c;
+const COL=Object.fromEntries(CAT.map(c=>[c[0],c[2]])),TN={m:'Missão principal',s:'Secundária / atividade',p:'Perdível',e:'Easter egg',b:'Banco',g:'Casa ou garagem',d:'Meditação',k:'Mergulho',w:'Ponto do WAiNK',a:'Arma grátis'};
 const MW=839,MH=1169.5,OFF=30.5;for(const k in AREAS){const A=AREAS[k];A[0]-=OFF;A[1]-=OFF}
 const ITEMS=RAW.map(r=>({id:r[0],ch:r[1],t:r[2],name:r[3],en:r[4],who:r[5],area:r[6],note:r[7]}));
 const BY={};ITEMS.forEach(i=>BY[i.id]=i);
-for(const c of [1,2,3,4,5])for(const t of 'msp'){let n=0;ITEMS.filter(i=>i.ch===c&&i.t===t).forEach(i=>i.n=++n)}
+for(const c of [1,2,3,4,5,6])for(const t of typesOf(c)){let n=0;ITEMS.filter(i=>i.ch===c&&i.t===t).forEach(i=>i.n=++n)}
 ITEMS.filter(i=>i.ch===0).forEach((i,k)=>i.n=k+1);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
-const st={ch:1,types:{m:true,s:true,p:true},showDone:false,old:false,exp:{m:true}};
+const st={ch:1,types:{m:true,s:true,p:true,e:true,b:true,g:true,d:true,k:true,w:false,a:false},showDone:false,old:false,exp:{m:true}};
 let done=new Set();
-try{done=new Set(JSON.parse(localStorage.getItem('gta6done')||'[]'));Object.assign(st,JSON.parse(localStorage.getItem('gta6ui')||'{}'))}catch(e){}
+try{done=new Set(JSON.parse(localStorage.getItem('gta6done')||'[]'));const ui=JSON.parse(localStorage.getItem('gta6ui')||'{}');Object.assign(st,ui,{types:{...st.types,...ui.types}})}catch(e){}
 const saveLocal=()=>{try{localStorage.setItem('gta6done',JSON.stringify([...done]));localStorage.setItem('gta6ui',JSON.stringify(st))}catch(e){}};
 
 const svg=$('map'),world=$('world'),pinsG=$('pins'),box=$('mapbox');
 let W=0,H=0;const v={s:.3,tx:0,ty:0};
-const chItems=()=>ITEMS.filter(i=>i.ch===st.ch||i.ch===0);
+const chItems=()=>ITEMS.filter(i=>i.ch===st.ch||(i.ch===0&&st.ch!==6));
 let P={};
 function pos(){P={};for(const i of chItems())P[i.id]=POS[i.id]||[AREAS[i.area][0],AREAS[i.area][1]]}
 const minS=()=>Math.min(W/MW,H/MH)*.85;
@@ -401,11 +522,19 @@ function apply(){clamp();world.setAttribute('transform',`translate(${v.tx} ${v.t
 const drop='M0 0C-3-7-13-13-13-23A13 13 0 1 1 13-23C13-13 3-7 0 0Z';
 function glyph(t,n,c){if(t==='m')return `<text x="0" y="${c-1}" text-anchor="middle" dominant-baseline="middle" font-family="Oswald,sans-serif" font-weight="600" font-size="${n>9?12:14}" fill="#1a1a1a">${n}</text>`;
  if(t==='s')return `<circle cx="0" cy="${c-1}" r="6" fill="none" stroke="#1a1a1a" stroke-width="2.2"/><circle cx="0" cy="${c-1}" r="2" fill="#1a1a1a"/>`;
+ const y=c-1,sw='fill="none" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
+ if(t==='e')return `<path d="M0 ${y-7}C4 ${y-7} 5.6 ${y-1} 5.6 ${y+1.6}A5.6 5.4 0 0 1-5.6 ${y+1.6}C-5.6 ${y-1}-4 ${y-7} 0 ${y-7}Z" fill="#1a1a1a"/>`;
+ if(t==='b')return `<text x="0" y="${y}" text-anchor="middle" dominant-baseline="middle" font-family="Oswald,sans-serif" font-weight="600" font-size="15" fill="#1a1a1a">$</text>`;
+ if(t==='g')return `<path d="M-7 ${y}L0 ${y-6.5}L7 ${y}H5V${y+6}H-5V${y}Z" fill="#1a1a1a"/>`;
+ if(t==='d')return `<circle cx="0" cy="${y-4}" r="2.6" fill="#1a1a1a"/><path d="M-6.5 ${y+5}H6.5L2.5 ${y+1}V${y-.5}H-2.5V${y+1}Z" fill="#1a1a1a"/>`;
+ if(t==='k')return `<path d="M0 ${y-3}V${y+6}M-6 ${y+1}C-5 ${y+5}-2 ${y+6} 0 ${y+6}S5 ${y+5} 6 ${y+1}M-3 ${y-1}H3" ${sw}/><circle cx="0" cy="${y-5}" r="2" ${sw}/>`;
+ if(t==='w')return `<rect x="-7" y="${y-4}" width="14" height="10" rx="2" fill="#1a1a1a"/><rect x="-3" y="${y-6.5}" width="6" height="4" fill="#1a1a1a"/><circle cx="0" cy="${y+1}" r="2.8" fill="#f2f2f2"/>`;
+ if(t==='a')return `<circle cx="0" cy="${y}" r="5" ${sw}/><path d="M0 ${y-8}V${y-3}M0 ${y+8}V${y+3}M-8 ${y}H-3M8 ${y}H3" ${sw}/>`;
  return `<path d="M-1.8 ${c-9}h3.6l-.8 9h-2Z M0 ${c+2.5}m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0" fill="#1a1a1a"/>`}
 function pinSVG(i){const ok=done.has(i.id);
  return `<g class="pin" data-id="${i.id}"${ok?' opacity=".45"':''}><ellipse cx="0" cy="1" rx="6" ry="2.4" fill="#0006"/><path d="${drop}" fill="${COL[i.t]}" stroke="#1a1a1a" stroke-opacity=".55" stroke-width="1.5"/>${ok?'<path d="M-6 -23l4 4 8-9" stroke="#1a1a1a" stroke-width="3" fill="none"/>':glyph(i.t,i.n,-23)}<circle cy="-20" r="20" fill="transparent"/></g>`}
 const visible=()=>chItems().filter(i=>st.types[i.t]&&(st.showDone||!done.has(i.id)));
-function drawPins(){pos();const vis=visible().sort((a,b)=>'psm'.indexOf(a.t)-'psm'.indexOf(b.t)||b.n-a.n);pinsG.innerHTML=vis.map(pinSVG).join('');apply()}
+function drawPins(){pos();const vis=visible().sort((a,b)=>'awkgdbepsm'.indexOf(a.t)-'awkgdbepsm'.indexOf(b.t)||b.n-a.n);pinsG.innerHTML=vis.map(pinSVG).join('');apply()}
 function fit(){const items=chItems().filter(i=>i.ch===st.ch&&st.types[i.t]);if(!items.length)return;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
  for(const i of items){const p=P[i.id];x0=Math.min(x0,p[0]);y0=Math.min(y0,p[1]);x1=Math.max(x1,p[0]);y1=Math.max(y1,p[1])}
  const bw=x1-x0+120,bh=y1-y0+170;v.s=Math.min(W/bw,H/bh,4);v.tx=W/2-(x0+x1)/2*v.s;v.ty=H/2+20-(y0+y1)/2*v.s;apply()}
@@ -431,10 +560,10 @@ function hover(e){if(e.pointerType!=='mouse')return;const g=e.target.closest&&e.
 const card=$('card');
 function closeCard(){card.classList.remove('open')}
 function openCard(id){const i=BY[id],ok=done.has(id);
- const num=i.ch===0?'Qualquer capítulo':`Capítulo ${i.ch} · ${i.t==='m'?'missão '+i.n+' de '+ITEMS.filter(x=>x.ch===i.ch&&x.t==='m').length:TN[i.t].toLowerCase()+' '+i.n}`;
+ const num=i.ch===0?'Qualquer capítulo':i.ch===6?TN[i.t]:`Capítulo ${i.ch} · ${i.t==='m'?'missão '+i.n+' de '+ITEMS.filter(x=>x.ch===i.ch&&x.t==='m').length:TN[i.t].toLowerCase()+' '+i.n}`;
  card.innerHTML=`<div class="row1"><svg width="34" height="44" viewBox="-15 -40 30 42" aria-hidden="true" style="flex:none"><path d="${drop}" fill="${COL[i.t]}"/>${glyph(i.t,i.n,-23)}</svg><div style="flex:1">
  <div class="tag" style="color:${COL[i.t]}">${esc(num)}</div><h2>${esc(i.name)}</h2><div class="en">${i.en&&i.en!==i.name?esc(i.en):''}</div></div></div>
- <p><b>Personagem:</b> ${esc(i.who)}</p><p><b>Local:</b> ${esc(AREAS[i.area][2])}</p>${i.note?`<p>${esc(i.note)}</p>`:''}
+ ${i.who?`<p><b>Personagem:</b> ${esc(i.who)}</p>`:''}<p><b>Local:</b> ${esc(AREAS[i.area][2])}</p>${i.note?`<p>${esc(i.note)}</p>`:''}
  <div class="acts"><button class="ok" id="tog">${ok?'Voltar pro mapa':'Feita ✓ tirar do mapa'}</button><button class="no" id="xc">Fechar</button></div>`;
  $('tog').onclick=()=>{toggle(id);closeCard()};$('xc').onclick=closeCard;card.classList.add('open');
  const p=P[id];if(p){const sy=p[1]*v.s+v.ty;if(sy>H*.5){v.ty-=sy-H*.35;apply()}}}
@@ -454,14 +583,14 @@ matchMedia('(min-width:900px)').addEventListener('change',syncHandle);
 const mini=t=>`<svg class="ic" viewBox="-15 -40 30 42" aria-hidden="true"><path d="${drop}" fill="${COL[t]}"/>${t==='m'?'<path d="M0-31l2.6 5.4 5.9.8-4.3 4.1 1 5.9L0-17.6-5.2-14.8-4.2-20.7-8.5-24.8-2.6-25.6Z" fill="#1a1a1a"/>':glyph(t,0,-23)}</svg>`;
 function renderPanel(){const q=$('q').value.trim().toLowerCase(),its=chItems();
  const mine=ITEMS.filter(i=>i.ch===st.ch),d=mine.filter(i=>done.has(i.id)).length;
- $('ptitle').textContent='Capítulo '+st.ch;$('pstats').textContent=`${CH[st.ch-1][1]} | Feitas ${d} de ${mine.length}`;$('pbar').style.width=(mine.length?d*100/mine.length:0)+'%';
- const tabsH=CH.map(([n])=>`<button role="tab" aria-selected="${n===st.ch}" data-c="${n}">${n}</button>`).join('');$('chs').innerHTML=tabsH;$('tabs').innerHTML=tabsH;
- $('cats').innerHTML=CAT.map(([t,nm])=>{const a=its.filter(i=>i.t===t),ok=a.filter(i=>done.has(i.id)).length,f=q?a.filter(i=>(i.name+' '+i.en+' '+AREAS[i.area][2]).toLowerCase().includes(q)):a;
+ $('ptitle').textContent=chName(st.ch);$('pstats').textContent=`${CH[st.ch-1][1]} | Feitas ${d} de ${mine.length}`;$('pbar').style.width=(mine.length?d*100/mine.length:0)+'%';
+ const tabsH=CH.map(([n])=>`<button role="tab" aria-selected="${n===st.ch}" data-c="${n}" aria-label="${chName(n)}">${n===6?'★':n}</button>`).join('');$('chs').innerHTML=tabsH;$('tabs').innerHTML=tabsH;
+ $('cats').innerHTML=CAT.filter(c=>typesOf(st.ch).includes(c[0])).map(([t,nm])=>{const a=its.filter(i=>i.t===t),ok=a.filter(i=>done.has(i.id)).length,f=q?a.filter(i=>(i.name+' '+i.en+' '+AREAS[i.area][2]).toLowerCase().includes(q)):a;
   const exp=q?f.length>0:st.exp[t];
   return `<div class="cat${exp?' exp':''}" data-t="${t}"><div class="ch${st.types[t]?'':' off'}" data-act="vis">${mini(t)}<span class="nm">${nm}</span><span class="ct">${ok}/${a.length}</span>
   <button class="eye" data-act="vis" aria-label="${st.types[t]?'Esconder':'Mostrar'} ${nm} no mapa">${st.types[t]?'<svg width="18" height="18" viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="#fff"/></svg>':'<svg width="18" height="18" viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z M3 3l18 18" fill="none" stroke="#888" stroke-width="2"/></svg>'}</button>
   <button class="chev" data-act="exp" aria-label="Abrir lista" aria-expanded="${exp}"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M2 5l5 5 5-5" stroke="#000" stroke-width="2.4" fill="none"/></svg></button></div>
-  <div class="items">${f.map(i=>`<div class="it${done.has(i.id)?' ok':''}" data-id="${i.id}"><span class="n" style="background:${COL[t]}">${i.ch===0?'∗':t==='m'?i.n:t==='p'?'!':'•'}</span><span class="t">${esc(i.name)}<small>${esc(i.en!==i.name?i.en+' · ':'')}${esc(AREAS[i.area][2])}</small></span><input type="checkbox" aria-label="Feita" ${done.has(i.id)?'checked':''}></div>`).join('')||'<div class="it"><span class="t"><small>Nada encontrado</small></span></div>'}</div></div>`}).join('');
+  <div class="items">${f.map(i=>`<div class="it${done.has(i.id)?' ok':''}" data-id="${i.id}"><span class="n" style="background:${COL[t]}">${i.ch===0?'∗':t==='m'?i.n:t==='p'?'!':t==='s'?'•':i.n}</span><span class="t">${esc(i.name)}<small>${esc(i.en!==i.name?i.en+' · ':'')}${esc(AREAS[i.area][2])}</small></span><input type="checkbox" aria-label="Feita" ${done.has(i.id)?'checked':''}></div>`).join('')||'<div class="it"><span class="t"><small>Nada encontrado</small></span></div>'}</div></div>`}).join('');
  $('showDone').checked=st.showDone;$('oldMap').checked=st.old;svg.classList.toggle('old',st.old)}
 const pickCh=e=>{const b=e.target.closest('button');if(!b)return;st.ch=+b.dataset.c;saveLocal();closeCard();render();fit()};
 $('chs').addEventListener('click',pickCh);$('tabs').addEventListener('click',pickCh);
@@ -471,14 +600,14 @@ $('cats').addEventListener('click',e=>{const it=e.target.closest('.it[data-id]')
   const p=P[id];v.s=Math.max(v.s,2.6);v.tx=W/2-p[0]*v.s;v.ty=H*.35-p[1]*v.s;apply();closeP();openCard(id);return}
  const c=e.target.closest('.cat'),a=e.target.closest('[data-act]');if(!c||!a)return;const t=c.dataset.t;
  if(a.dataset.act==='exp'){e.stopPropagation();st.exp[t]=!st.exp[t]}else st.types[t]=!st.types[t];saveLocal();render()});
-$('hideAll').onclick=()=>{for(const t in st.types)st.types[t]=false;saveLocal();render()};
-$('showAll').onclick=()=>{for(const t in st.types)st.types[t]=true;saveLocal();render()};
+$('hideAll').onclick=()=>{for(const t of typesOf(st.ch))st.types[t]=false;saveLocal();render()};
+$('showAll').onclick=()=>{for(const t of typesOf(st.ch))st.types[t]=true;saveLocal();render()};
 $('q').addEventListener('input',renderPanel);
 $('showDone').onchange=e=>{st.showDone=e.target.checked;saveLocal();render()};
 $('oldMap').onchange=e=>{st.old=e.target.checked;saveLocal();render()};
 function render(){renderPanel();drawPins()}
 
-addEventListener('claude:export',e=>e.detail.setRows('#cats',ITEMS.map(i=>({'Capítulo':i.ch||'Qualquer','Tipo':TN[i.t],'Nº':i.n,'Missão':i.name,'Inglês':i.en,'Personagem':i.who,'Local':AREAS[i.area][2],'Nota':i.note,'Feita':done.has(i.id)?'sim':'não'}))));
+addEventListener('claude:export',e=>e.detail.setRows('#cats',ITEMS.map(i=>({'Capítulo':i.ch===6?'Extras':i.ch||'Qualquer','Tipo':TN[i.t],'Nº':i.n,'Missão':i.name,'Inglês':i.en,'Personagem':i.who,'Local':AREAS[i.area][2],'Nota':i.note,'Feita':done.has(i.id)?'sim':'não'}))));
 
 // progresso salvo na conta, com o navegador como reserva
 let ref=null,busy=false,dirty=false;
@@ -491,6 +620,7 @@ async function push(){if(!ref)return;if(busy){dirty=true;return}busy=true;try{aw
 new ResizeObserver(resize).observe(box);
 render();syncHandle();
 }
+
 </script>
 </body>
 </html>
