@@ -7,3 +7,5 @@ Marque o que já fez e o pino some do mapa. O progresso fica salvo no seu navega
 
 Guia gratuito e sem fins comerciais, feito por fã. Não tem ligação com a Rockstar Games.
 GTA VI, Leonida e o pôster do mapa são © Rockstar Games.
+
+Mapa de ruas (aparece no zoom): tiles de [GTADB.ORG](https://map.gtadb.org) e colaboradores, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), recortados, alinhados ao pôster e com as cores ajustadas. As imagens do jogo são © Rockstar Games.

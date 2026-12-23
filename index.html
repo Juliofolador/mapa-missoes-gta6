@@ -60,6 +60,9 @@ main{flex:1;position:relative;overflow:hidden;background:var(--sea);touch-action
 #map{position:absolute;inset:0;width:100%;height:100%;display:block}
 #map.old image{filter:sepia(.75) saturate(.55) brightness(1.08) contrast(.92)}
 .pin{cursor:pointer}
+#streets,#labels{opacity:0;transition:opacity .25s;pointer-events:none}#streets.on,#labels.on{opacity:1}
+#labels text{font-family:Oswald,sans-serif;font-weight:600;fill:#fff;stroke:#1b2a30;stroke-width:3.5px;stroke-linejoin:round;paint-order:stroke;letter-spacing:.4px}
+#labels .l0{font-size:20px;text-transform:uppercase;opacity:.85}#labels .l1{font-size:18px}#labels .l2{font-size:12.5px;font-weight:500;text-transform:uppercase;fill:#fff3cf}
 .handle{position:absolute;left:0;top:50%;transform:translateY(-50%);width:30px;height:72px;border:0;border-radius:0 6px 6px 0;background:var(--p);color:#fff;font:800 18px/1 Nunito;cursor:pointer;box-shadow:2px 0 10px #0006;z-index:3}
 @media(min-width:900px){aside{transition:margin-left .25s}#app.pc aside{margin-left:-342px}}
 .top{position:absolute;top:calc(8px + env(safe-area-inset-top));left:8px;right:8px;display:flex;gap:6px;align-items:center;pointer-events:none}
@@ -105,11 +108,12 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--main);outline-o
   <label><input type="checkbox" id="showDone">Mostrar as feitas no mapa (apagadas)</label>
   <label><input type="checkbox" id="oldMap">Mapa em tom de pergaminho</label>
  </div>
- <div class="hint">Clique no nome da missão para mostrar o pino dela no mapa; clique de novo para esconder. Marque a caixinha só quando já fez: aí ela some do mapa. Pinos ficam no bairro ou região da missão, não no ponto exato. A aba ★ traz locais, colecionáveis e segredos, reunidos de guias da internet. Contém spoilers.<br><br><b>Guia não oficial de fã.</b> GTA VI é marca da Rockstar Games; este guia não tem ligação com a Rockstar. Mapa: pôster oficial "The Great State of Leonida" © Rockstar Games, usado sem fins comerciais.</div></div>
+ <div class="hint">Clique no nome da missão para mostrar o pino dela no mapa; clique de novo para esconder. Marque a caixinha só quando já fez: aí ela some do mapa. Pinos ficam no bairro ou região da missão, não no ponto exato. A aba ★ traz locais, colecionáveis e segredos, reunidos de guias da internet. Contém spoilers.<br><br><b>Guia não oficial de fã.</b> GTA VI é marca da Rockstar Games; este guia não tem ligação com a Rockstar. Mapa: pôster oficial "The Great State of Leonida" © Rockstar Games, usado sem fins comerciais. Ruas no zoom: tiles de <a href="https://map.gtadb.org" target="_blank" rel="noopener" style="color:inherit">GTADB.ORG</a> e colaboradores (<a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br" target="_blank" rel="noopener" style="color:inherit">CC BY 4.0</a>), recortados e com cores ajustadas; imagens do jogo © Rockstar Games.</div></div>
 </aside>
 <main id="mapbox">
  <svg id="map" aria-label="Mapa de Leonida">
-  <g id="world"><image href="map.jpg" x="0" y="0" width="839" height="1169.5" preserveAspectRatio="none"/></g>
+  <g id="world"><image href="map.jpg" x="0" y="0" width="839" height="1169.5" preserveAspectRatio="none"/><g id="streets"></g></g>
+  <g id="labels"></g>
   <g id="pins"></g>
  </svg>
  <div class="top"><button class="menu" id="openP"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 4h14M2 9h14M2 14h14" stroke="#fff" stroke-width="2.4"/></svg>Missões</button><div class="tabs" id="tabs" role="tablist"></div></div>
@@ -496,6 +500,15 @@ const POS={"x1":[549.5,431.5],"x2":[545.9,436.3],"c1m1":[464.5,795.5],"c1m2":[52
 
 </script>
 <script>
+// Mapa de ruas em pedaços: u = unidades do mapa por pedaço em cada nível
+const TILES={"5":{"u":240.27782,"t":"0_0 0_1 0_2 0_3 0_4 1_0 1_1 1_2 1_3 1_4 2_0 2_1 2_2 2_3 2_4 3_0 3_1 3_2 3_3 3_4"},"6":{"u":120.13891,"t":"0_3 0_4 0_5 1_1 1_2 1_3 1_4 1_5 1_7 1_8 2_0 2_1 2_2 2_3 2_4 2_5 2_6 2_7 2_8 3_0 3_1 3_2 3_3 3_4 3_5 3_6 3_7 3_8 4_0 4_1 4_2 4_3 4_4 4_5 4_6 4_7 4_8 5_2 5_3 5_4 5_5 5_6 6_3 6_4 6_5 6_6"},"7":{"u":60.06946,"t":"1_6 1_7 1_8 1_9 1_10 2_4 2_5 2_6 2_7 2_8 2_9 2_10 2_11 2_15 2_16 2_17 3_3 3_4 3_5 3_6 3_7 3_8 3_9 3_10 3_11 3_14 3_15 3_16 3_17 4_2 4_3 4_4 4_5 4_6 4_7 4_8 4_9 4_10 4_11 4_12 4_13 4_15 4_16 4_17 5_1 5_2 5_3 5_4 5_5 5_6 5_7 5_8 5_9 5_10 5_11 5_12 5_13 5_14 5_16 5_17 6_1 6_2 6_3 6_4 6_5 6_6 6_7 6_8 6_9 6_10 6_11 6_12 6_13 6_14 6_15 6_16 6_17 6_18 7_1 7_2 7_3 7_4 7_5 7_6 7_7 7_8 7_9 7_10 7_11 7_12 7_13 7_14 7_15 7_16 7_17 8_1 8_2 8_3 8_4 8_5 8_6 8_7 8_8 8_9 8_10 8_11 8_12 8_13 8_14 8_15 8_16 9_2 9_3 9_4 9_5 9_6 9_7 9_8 9_9 9_10 9_11 9_12 9_13 9_14 9_15 10_4 10_5 10_6 10_7 10_8 10_9 10_10 10_11 10_12 10_13 11_4 11_6 11_7 11_8 11_9 11_10 11_11 11_12 12_7 12_8 12_9 12_10 12_11 12_12"},"8":{"u":30.03473,"t":"2_13 2_14 2_15 2_16 2_17 3_12 3_13 3_14 3_15 3_16 3_17 3_18 3_19 3_20 3_21 4_10 4_11 4_12 4_14 4_16 4_17 4_18 4_19 4_20 4_21 4_22 4_31 4_32 4_33 4_34 5_9 5_10 5_11 5_12 5_13 5_14 5_15 5_17 5_21 5_22 5_31 5_32 5_33 5_34 5_35 6_9 6_10 6_11 6_12 6_13 6_14 6_15 6_16 6_17 6_18 6_19 6_20 6_21 6_22 6_28 6_31 6_32 6_33 6_34 6_35 7_7 7_8 7_9 7_10 7_11 7_12 7_13 7_14 7_15 7_16 7_17 7_18 7_19 7_20 7_21 7_22 7_23 7_24 7_32 7_33 7_34 7_35 8_7 8_8 8_9 8_10 8_11 8_12 8_13 8_14 8_15 8_16 8_17 8_18 8_19 8_20 8_21 8_22 8_23 8_24 8_25 8_26 8_32 8_33 8_34 8_35 9_4 9_5 9_6 9_7 9_8 9_9 9_10 9_11 9_12 9_13 9_14 9_15 9_16 9_17 9_18 9_19 9_20 9_21 9_22 9_23 9_24 9_25 9_26 9_30 9_32 9_33 9_34 9_35 10_3 10_4 10_5 10_6 10_7 10_8 10_9 10_10 10_11 10_12 10_13 10_14 10_15 10_16 10_17 10_18 10_19 10_20 10_21 10_22 10_23 10_24 10_25 10_26 10_27 10_28 10_29 10_33 10_34 10_35 11_2 11_3 11_4 11_5 11_6 11_7 11_8 11_9 11_10 11_11 11_12 11_13 11_14 11_15 11_16 11_17 11_18 11_19 11_20 11_21 11_22 11_23 11_24 11_25 11_26 11_27 11_28 11_29 11_34 11_35 12_2 12_4 12_5 12_6 12_7 12_8 12_9 12_10 12_11 12_12 12_13 12_14 12_15 12_16 12_17 12_18 12_19 12_20 12_21 12_22 12_23 12_24 12_25 12_26 12_27 12_28 12_29 12_30 12_34 12_35 13_4 13_5 13_6 13_7 13_8 13_9 13_10 13_11 13_12 13_13 13_14 13_15 13_16 13_17 13_18 13_19 13_20 13_21 13_22 13_23 13_24 13_25 13_26 13_27 13_28 13_29 13_30 13_31 13_32 13_33 13_34 13_35 13_36 14_4 14_5 14_6 14_7 14_8 14_9 14_10 14_11 14_12 14_13 14_14 14_15 14_16 14_17 14_18 14_19 14_20 14_21 14_22 14_23 14_24 14_25 14_26 14_27 14_28 14_29 14_30 14_31 14_32 14_33 14_34 14_36 15_2 15_3 15_4 15_5 15_6 15_7 15_8 15_9 15_10 15_11 15_12 15_13 15_14 15_15 15_16 15_17 15_18 15_19 15_20 15_21 15_22 15_23 15_24 15_25 15_26 15_27 15_28 15_29 15_30 15_31 15_32 15_33 15_34 15_35 16_2 16_3 16_4 16_5 16_6 16_7 16_8 16_9 16_10 16_11 16_12 16_13 16_14 16_15 16_16 16_17 16_18 16_19 16_20 16_21 16_22 16_23 16_24 16_25 16_26 16_27 16_28 16_29 16_30 16_31 16_32 16_33 17_2 17_3 17_4 17_5 17_6 17_7 17_8 17_9 17_10 17_11 17_12 17_13 17_14 17_15 17_16 17_17 17_18 17_19 17_20 17_21 17_22 17_23 17_24 17_25 17_26 17_27 17_28 17_29 17_30 17_31 17_32 18_4 18_5 18_6 18_7 18_8 18_9 18_10 18_11 18_12 18_13 18_14 18_15 18_16 18_17 18_18 18_19 18_20 18_21 18_22 18_23 18_24 18_25 18_26 18_27 18_28 18_29 18_30 18_31 19_4 19_6 19_7 19_8 19_9 19_10 19_11 19_12 19_13 19_14 19_15 19_16 19_17 19_18 19_19 19_20 19_21 19_22 19_23 19_24 19_25 19_26 19_27 19_28 19_29 20_8 20_9 20_10 20_11 20_12 20_13 20_14 20_15 20_16 20_17 20_18 20_19 20_20 20_21 20_22 20_23 20_24 20_25 20_26 20_27 21_8 21_9 21_10 21_11 21_12 21_13 21_14 21_15 21_16 21_17 21_18 21_19 21_20 21_21 21_22 21_23 21_24 21_25 21_27 22_8 22_9 22_12 22_13 22_14 22_15 22_16 22_17 22_18 22_19 22_20 22_21 22_22 22_23 22_24 22_25 23_14 23_15 23_16 23_17 23_18 23_19 23_20 23_21 23_22 23_23 23_24 24_15 24_16 24_17 24_18 24_19 24_20 24_21 24_22 24_23 24_24 25_16 25_17 25_18 25_19 25_20 25_21 25_22 25_23 25_24"}};
+// Nomes do pôster, mostrados sobre o mapa de ruas: [nome, x, y, tipo] em pixels do pôster (1435 px). 0 condado, 1 cidade, 2 bairro/local
+const LABELS=[['Lummox County',712,372,0],['Kelly County',600,782,0],['Leonard County',1023,706,0],['Vice-Dale County',1057,1158,0],['Mariana County',581,1487,0],
+['Vice City',977,1045,1],['Vice Beach',1258,980,1],['Port Gellhorn',416,702,1],['Hamlet',810,1393,1],['Key Lento',822,1702,1],['Watson Bay',611,1432,1],['Capri',390,1059,1],['Belville',959,782,1],['Ambrosia',801,700,1],['Waning Sands',1086,629,1],['Millport',961,433,1],['Grayson',532,407,1],['Bonanza',688,246,1],['Draper Island',326,579,1],['Southwind',451,1749,1],['Grassrivers',641,1346,1],['VCIA',818,1150,1],
+['Hyde Island',832,190,2],['Saint Attaway Islands',760,225,2],['Frampton Islands',938,257,2],['Featherstone Islands',532,279,2],['Zephyr Islands',331,485,2],['Moreau',741,297,2],['MacAlister Gold Mine',671,305,2],['Mount Kalaga National Park',712,425,2],['Lake Tallaloko',914,376,2],['Tallaloko Lakeside Resort',876,335,2],['Little Hardin Island',1139,471,2],['Richard Barebone State Park',1048,506,2],['Mount Hailes Country Club',969,524,2],['Lake Leonida',878,609,2],['Manifest Canyon',546,569,2],['Red Apple Orchard',484,560,2],['Thrillbilly Mud Club',687,608,2],['Frogswater',630,672,2],['Ambrosia Raceway Park',778,593,2],['Allied Crystal',791,735,2],['Vinewood Beach',1162,654,2],['Evergreen Mall',1056,675,2],['Chateau Cellerica',921,750,2],['Cellerica',952,806,2],['Wild Hog Point',326,768,2],['Sandbars',166,801,2],['Crude Islands',237,869,2],['Gellhorn Raceway',409,865,2],['Howe Dairy',618,741,2],['Emerald Springs',655,834,2],['Buckskin Swamp',686,945,2],['Leonida State Prison',567,918,2],['Belpoint',217,1105,2],['Leaf Links',1140,828,2],['Washington Island',1225,861,2],['Washington Beach',1278,885,2],['Penmarch Isle',1177,881,2],['Oldby Island',1235,912,2],['Decor District',1064,861,2],['Stockyard',1060,896,2],['La Perle',994,927,2],['Bayside',1053,943,2],['Rialto Islands',1127,932,2],['Casanova Island',1172,946,2],['Vespucci Island',1140,973,2],['Catalan Island',1098,963,2],['Salton Memorial Island',1152,997,2],['Starfish Island',1157,1031,2],['Fleeca Field',926,975,2],['Rockridge',951,997,2],['Crosstown',1021,994,2],['Balsero',850,1001,2],['FLAM',1054,1010,2],['Sahara Arena',1059,1035,2],['Little Cuba',964,1071,2],['Downtown',1028,1075,2],['Salton',904,1087,2],['Waxman Island',1134,1071,2],['Ocean Beach',1273,1049,2],['Port Vice City',1187,1120,2],['Tequesta',984,1203,2],['Tequesta Retreat',1068,1196,2],['Oceanarium',1083,1241,2],['Courtland Park',1048,1272,2],['Catalan Key',1069,1301,2],['Gloriana Key',1174,1266,2],['Dalton Island',1279,1202,2],['Peacock Bay',971,1295,2],['Peacock Estates',963,1340,2],['Southside',908,1317,2],['South Vice-Dale',898,1376,2],['Bluegrass',810,1281,2],['Breakwater Quarry',614,1177,2],['Big Pine',553,1261,2],['Bobcat Key',453,1300,2],['Henry J Edwards Airport',508,1334,2],['Paradise RV Park',673,1380,2],['Hamlet Correctional',795,1364,2],['Boone Speedway',791,1419,2],['T.H. Power Station',917,1447,2],['Pelican Valley',750,1492,2],['Cottonmouth Lake',732,1564,2],['Corsair Key',987,1504,2],['Shoeless Keys',879,1546,2],['Permit Keys',510,1726,2],['Goose Key',375,1732,2],['Mile Zero Air Station',373,1781,2],['Riquezas Keys',283,1697,2],['Maroon Key',640,1762,2],['Abismo Key',640,1829,2]];
+
+</script>
+<script>
 {
 const CH=[[1,'Just Like Paradise'],[2,'Paradise Lost'],[3,'Tits Ass Drug Money'],[4,'Vice City, Baby'],[5,'Top of the World, Ma'],[6,'Locais e segredos']];
 const CAT=[['m','Missões principais','#ffd65c'],['s','Missões secundárias','#7fc0ff'],['p','Perdíveis','#ff9cbb'],['e','Easter eggs','#cba6ff'],['b','Bancos','#8fe39b'],['g','Casas e garagens','#ffb27a'],['d','Pontos de meditação','#7ae0d0'],['k','Mergulhos do Kenton','#9fb4ff'],['w','Pontos do WAiNK','#f2f2f2'],['a','Armas grátis','#ff8a80']];
@@ -514,13 +527,31 @@ try{done=new Set(JSON.parse(localStorage.getItem('gta6done')||'[]'));const ui=JS
 const saveLocal=()=>{try{localStorage.setItem('gta6done',JSON.stringify([...done]));localStorage.setItem('gta6ui',JSON.stringify(st))}catch(e){}};
 
 const svg=$('map'),world=$('world'),pinsG=$('pins'),box=$('mapbox');
-let W=0,H=0;const v={s:.3,tx:0,ty:0};
+const MAXS=24;let W=0,H=0;const v={s:.3,tx:0,ty:0};
 const chItems=()=>ITEMS.filter(i=>i.ch===st.ch||(i.ch===0&&st.ch!==6));
 let P={};
 function pos(){P={};for(const i of chItems())P[i.id]=POS[i.id]||[AREAS[i.area][0],AREAS[i.area][1]]}
 const minS=()=>Math.min(W/MW,H/MH)*.85;
-function clamp(){v.s=Math.max(minS(),Math.min(9,v.s));const mw=MW*v.s,mh=MH*v.s,m=80;v.tx=Math.min(W-m,Math.max(m-mw,v.tx));v.ty=Math.min(H-m,Math.max(m-mh,v.ty))}
-function apply(){clamp();world.setAttribute('transform',`translate(${v.tx} ${v.ty}) scale(${v.s})`);
+function clamp(){v.s=Math.max(minS(),Math.min(MAXS,v.s));const mw=MW*v.s,mh=MH*v.s,m=80;v.tx=Math.min(W-m,Math.max(m-mw,v.tx));v.ty=Math.min(H-m,Math.max(m-mh,v.ty))}
+// Mapa de ruas: longe aparece o pôster; perto, os pedaços do nível certo para o zoom
+const NS='http://www.w3.org/2000/svg',stG=$('streets'),lbG=$('labels'),LV={},TS={};
+for(const z in TILES){TS[z]=new Set(TILES[z].t.split(' '));LV[z]={g:stG.appendChild(document.createElementNS(NS,'g')),m:new Map()}}
+let onSt=false;
+function loadLv(z){const u=TILES[z].u,L=LV[z],m=.25,c0=Math.floor(-v.tx/v.s/u-m),c1=Math.floor((W-v.tx)/v.s/u+m),r0=Math.floor(-v.ty/v.s/u-m),r1=Math.floor((H-v.ty)/v.s/u+m);let wait=0;
+ for(const [k,im] of L.m){const [c,r]=k.split('_');if(c<c0-1||c>c1+1||r<r0-1||r>r1+1){im.remove();L.m.delete(k)}}
+ for(let c=c0;c<=c1;c++)for(let r=r0;r<=r1;r++){const k=c+'_'+r;if(!TS[z].has(k))continue;let im=L.m.get(k);
+  if(!im){im=document.createElementNS(NS,'image');im.setAttribute('x',c*u);im.setAttribute('y',r*u);im.setAttribute('width',u*1.0008);im.setAttribute('height',u*1.0008);im.setAttribute('preserveAspectRatio','none');
+   im.addEventListener('load',()=>{im.ok=1;streets()});im.addEventListener('error',()=>{im.ok=1});im.setAttribute('href',`tiles/${z}/${k}.webp`);L.g.appendChild(im);L.m.set(k,im)}
+  if(!im.ok)wait++}
+ return wait}
+const drop1=z=>{LV[z].g.textContent='';LV[z].m.clear()};
+function streets(){const need=v.s*Math.min(2,window.devicePixelRatio||1),on=need>=2.4;
+ if(on!==onSt){onSt=on;stG.classList.toggle('on',on);lbG.classList.toggle('on',on)}
+ if(!on)return;const z=need<5?5:need<10?6:need<20?7:8;loadLv(5);
+ const wait=z>5?loadLv(z):0;for(const k of [6,7,8])if(k!==z&&(k>z||!wait))drop1(k);
+ for(const t of lbG.children){const p=t.p,x=p[0]*v.s+v.tx,y=p[1]*v.s+v.ty,vis=x>-150&&x<W+150&&y>-30&&y<H+30&&(p[2]<2||v.s>=2.4);t.style.display=vis?'':'none';if(vis)t.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)})`)}}
+for(const [n,x,y,k] of LABELS){const t=document.createElementNS(NS,'text');t.textContent=n;t.setAttribute('class','l'+k);t.setAttribute('text-anchor','middle');t.p=[x*.5847,y*.5847,k];lbG.appendChild(t)}
+function apply(){clamp();world.setAttribute('transform',`translate(${v.tx} ${v.ty}) scale(${v.s})`);streets();
  for(const g of pinsG.children){const p=P[g.dataset.id];g.setAttribute('transform',`translate(${(p[0]*v.s+v.tx).toFixed(1)} ${(p[1]*v.s+v.ty).toFixed(1)})`)}}
 const drop='M0 0C-3-7-13-13-13-23A13 13 0 1 1 13-23C13-13 3-7 0 0Z';
 function glyph(t,n,c){if(t==='m')return `<text x="0" y="${c-1}" text-anchor="middle" dominant-baseline="middle" font-family="Oswald,sans-serif" font-weight="600" font-size="${n>9?12:14}" fill="#1a1a1a">${n}</text>`;
@@ -544,7 +575,7 @@ function fit(){let items=chItems().filter(i=>i.ch===st.ch&&(st.types[i.t]||solo(
  for(const i of items){const p=P[i.id];x0=Math.min(x0,p[0]);y0=Math.min(y0,p[1]);x1=Math.max(x1,p[0]);y1=Math.max(y1,p[1])}
  const bw=x1-x0+120,bh=y1-y0+170;v.s=Math.min(W/bw,H/bh,4);v.tx=W/2-(x0+x1)/2*v.s;v.ty=H/2+20-(y0+y1)/2*v.s;apply()}
 function resize(){const r=box.getBoundingClientRect(),first=!W;W=r.width;H=r.height;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);if(first)fit();else apply()}
-function zoomAt(f,cx,cy){const s0=v.s;v.s=Math.max(minS(),Math.min(9,v.s*f));const k=v.s/s0;v.tx=cx-(cx-v.tx)*k;v.ty=cy-(cy-v.ty)*k;apply()}
+function zoomAt(f,cx,cy){const s0=v.s;v.s=Math.max(minS(),Math.min(MAXS,v.s*f));const k=v.s/s0;v.tx=cx-(cx-v.tx)*k;v.ty=cy-(cy-v.ty)*k;apply()}
 
 // gestos
 const ptr=new Map();let downT=null,moved=0,last=null;
