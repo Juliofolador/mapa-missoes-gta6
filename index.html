@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>Mapa de missões GTA VI</title>
-<meta name="claude:search" content="Mapa interativo de Leonida com as missões de GTA VI, no estilo de mapa de colecionáveis: painel lateral preto com os cinco capítulos, contador de feitas, botões Esconder tudo e Mostrar tudo e listas de missões principais, secundárias e perdíveis. Marcadores em gota amarelos, azuis e rosa; tocar numa missão feita a tira do mapa. Aba Extras com easter eggs, bancos, casas e garagens, meditação, mergulhos, pontos do WAiNK e armas grátis. Zoom com pinça e progresso salvo.">
+<meta name="claude:search" content="Mapa interativo de Leonida com as missões de GTA VI, no estilo de mapa de colecionáveis: painel lateral preto com os cinco capítulos, contador de feitas, botões Esconder tudo e Mostrar tudo e listas de missões principais, secundárias e perdíveis. Marcadores em gota amarelos, azuis e rosa; clicar no nome mostra a missão no mapa e a caixinha marca como feita. Aba Extras com easter eggs, bancos, casas e garagens, meditação, mergulhos, pontos do WAiNK e armas grátis. Zoom com pinça e progresso salvo.">
 <meta name="theme-color" content="#0d0d0d">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bowlby+One+SC&family=Oswald:wght@500;600&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
@@ -50,6 +50,9 @@ aside{width:340px;flex:none;background:var(--p);display:flex;flex-direction:colu
 .it .t{flex:1;font-size:14px;line-height:1.2}.it .t small{display:block;color:var(--mut);font-size:12px}
 .it.ok .t{text-decoration:line-through;color:#777}
 .it input{width:22px;height:22px;accent-color:#fff;flex:none}
+.it .ck{flex:none;display:grid;place-items:center;width:44px;height:44px;margin:-7px -10px -7px 0;cursor:pointer}
+.it.hid .n{opacity:.35}.it.solo{background:#2b2b2b;box-shadow:inset 4px 0 0 #fff}
+.ckc{flex:1;display:flex;align-items:center;gap:10px;min-height:46px;padding:0 12px;border:1px solid #555;border-radius:3px;font-weight:700;cursor:pointer}.ckc input{width:22px;height:22px;accent-color:#fff;flex:none}
 .opts{padding:10px 12px;font-size:14px;color:#ddd;display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line)}
 .opts label{display:flex;align-items:center;gap:8px;min-height:32px}.opts input{width:20px;height:20px;accent-color:#fff}
 .hint{margin:0 10px 10px;padding:10px 12px;background:#2a2a2a;font-size:13px;color:#ddd;border-radius:4px}
@@ -102,7 +105,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--main);outline-o
   <label><input type="checkbox" id="showDone">Mostrar as feitas no mapa (apagadas)</label>
   <label><input type="checkbox" id="oldMap">Mapa em tom de pergaminho</label>
  </div>
- <div class="hint">Toque no pino para ver a missão. Marque como feita e ela some do mapa. Pinos ficam no bairro ou região da missão, não no ponto exato. A aba ★ traz locais, colecionáveis e segredos, reunidos de guias da internet. Contém spoilers.<br><br><b>Guia não oficial de fã.</b> GTA VI é marca da Rockstar Games; este guia não tem ligação com a Rockstar. Mapa: pôster oficial "The Great State of Leonida" © Rockstar Games, usado sem fins comerciais.</div></div>
+ <div class="hint">Clique no nome da missão para mostrar o pino dela no mapa; clique de novo para esconder. Marque a caixinha só quando já fez: aí ela some do mapa. Pinos ficam no bairro ou região da missão, não no ponto exato. A aba ★ traz locais, colecionáveis e segredos, reunidos de guias da internet. Contém spoilers.<br><br><b>Guia não oficial de fã.</b> GTA VI é marca da Rockstar Games; este guia não tem ligação com a Rockstar. Mapa: pôster oficial "The Great State of Leonida" © Rockstar Games, usado sem fins comerciais.</div></div>
 </aside>
 <main id="mapbox">
  <svg id="map" aria-label="Mapa de Leonida">
@@ -505,7 +508,7 @@ for(const c of [1,2,3,4,5,6])for(const t of typesOf(c)){let n=0;ITEMS.filter(i=>
 ITEMS.filter(i=>i.ch===0).forEach((i,k)=>i.n=k+1);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
-const st={ch:1,types:{m:true,s:true,p:true,e:true,b:true,g:true,d:true,k:true,w:false,a:false},showDone:false,old:false,exp:{m:true}};
+const st={ch:1,types:{m:true,s:true,p:true,e:true,b:true,g:true,d:true,k:true,w:false,a:false},solo:[],showDone:false,old:false,exp:{m:true}};
 let done=new Set();
 try{done=new Set(JSON.parse(localStorage.getItem('gta6done')||'[]'));const ui=JSON.parse(localStorage.getItem('gta6ui')||'{}');Object.assign(st,ui,{types:{...st.types,...ui.types}})}catch(e){}
 const saveLocal=()=>{try{localStorage.setItem('gta6done',JSON.stringify([...done]));localStorage.setItem('gta6ui',JSON.stringify(st))}catch(e){}};
@@ -533,9 +536,11 @@ function glyph(t,n,c){if(t==='m')return `<text x="0" y="${c-1}" text-anchor="mid
  return `<path d="M-1.8 ${c-9}h3.6l-.8 9h-2Z M0 ${c+2.5}m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0" fill="#1a1a1a"/>`}
 function pinSVG(i){const ok=done.has(i.id);
  return `<g class="pin" data-id="${i.id}"${ok?' opacity=".45"':''}><ellipse cx="0" cy="1" rx="6" ry="2.4" fill="#0006"/><path d="${drop}" fill="${COL[i.t]}" stroke="#1a1a1a" stroke-opacity=".55" stroke-width="1.5"/>${ok?'<path d="M-6 -23l4 4 8-9" stroke="#1a1a1a" stroke-width="3" fill="none"/>':glyph(i.t,i.n,-23)}<circle cy="-20" r="20" fill="transparent"/></g>`}
-const visible=()=>chItems().filter(i=>st.types[i.t]&&(st.showDone||!done.has(i.id)));
+// base = visível pelo tipo; solo = mostrada sozinha ao clicar no nome da lista
+const base=i=>st.types[i.t]&&(st.showDone||!done.has(i.id)),solo=id=>st.solo.includes(id),unsolo=f=>{st.solo=st.solo.filter(id=>!f(id))};
+const visible=()=>chItems().filter(i=>base(i)||solo(i.id));
 function drawPins(){pos();const vis=visible().sort((a,b)=>'awkgdbepsm'.indexOf(a.t)-'awkgdbepsm'.indexOf(b.t)||b.n-a.n);pinsG.innerHTML=vis.map(pinSVG).join('');apply()}
-function fit(){const items=chItems().filter(i=>i.ch===st.ch&&st.types[i.t]);if(!items.length)return;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+function fit(){let items=chItems().filter(i=>i.ch===st.ch&&(st.types[i.t]||solo(i.id)));if(!items.length)items=chItems().filter(i=>i.ch===st.ch);let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
  for(const i of items){const p=P[i.id];x0=Math.min(x0,p[0]);y0=Math.min(y0,p[1]);x1=Math.max(x1,p[0]);y1=Math.max(y1,p[1])}
  const bw=x1-x0+120,bh=y1-y0+170;v.s=Math.min(W/bw,H/bh,4);v.tx=W/2-(x0+x1)/2*v.s;v.ty=H/2+20-(y0+y1)/2*v.s;apply()}
 function resize(){const r=box.getBoundingClientRect(),first=!W;W=r.width;H=r.height;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);if(first)fit();else apply()}
@@ -564,11 +569,11 @@ function openCard(id){const i=BY[id],ok=done.has(id);
  card.innerHTML=`<div class="row1"><svg width="34" height="44" viewBox="-15 -40 30 42" aria-hidden="true" style="flex:none"><path d="${drop}" fill="${COL[i.t]}"/>${glyph(i.t,i.n,-23)}</svg><div style="flex:1">
  <div class="tag" style="color:${COL[i.t]}">${esc(num)}</div><h2>${esc(i.name)}</h2><div class="en">${i.en&&i.en!==i.name?esc(i.en):''}</div></div></div>
  ${i.who?`<p><b>Personagem:</b> ${esc(i.who)}</p>`:''}<p><b>Local:</b> ${esc(AREAS[i.area][2])}</p>${i.note?`<p>${esc(i.note)}</p>`:''}
- <div class="acts"><button class="ok" id="tog">${ok?'Voltar pro mapa':'Feita ✓ tirar do mapa'}</button><button class="no" id="xc">Fechar</button></div>`;
- $('tog').onclick=()=>{toggle(id);closeCard()};$('xc').onclick=closeCard;card.classList.add('open');
+ <div class="acts"><label class="ckc"><input type="checkbox" id="tog"${ok?' checked':''}>${i.ch===6?'Já fiz / já peguei':'Já fiz esta missão'}</label><button class="no" id="xc">Fechar</button></div>`;
+ $('tog').onchange=()=>{toggle(id);closeCard()};$('xc').onclick=closeCard;card.classList.add('open');
  const p=P[id];if(p){const sy=p[1]*v.s+v.ty;if(sy>H*.5){v.ty-=sy-H*.35;apply()}}}
 let undoId=null,tt=0;
-function toggle(id,quiet){if(done.has(id))done.delete(id);else{done.add(id);if(!quiet){undoId=id;$('tmsg').textContent=`"${BY[id].name}" saiu do mapa`;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),4000)}}saveLocal();push();render()}
+function toggle(id,quiet){if(done.has(id))done.delete(id);else{done.add(id);unsolo(x=>x===id);if(!quiet){undoId=id;$('tmsg').textContent=`"${BY[id].name}" saiu do mapa`;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),4000)}}saveLocal();push();render()}
 $('undo').onclick=()=>{if(undoId&&done.has(undoId)){done.delete(undoId);saveLocal();push();render()}$('toast').classList.remove('on')};
 
 // painel
@@ -590,18 +595,18 @@ function renderPanel(){const q=$('q').value.trim().toLowerCase(),its=chItems();
   return `<div class="cat${exp?' exp':''}" data-t="${t}"><div class="ch${st.types[t]?'':' off'}" data-act="vis">${mini(t)}<span class="nm">${nm}</span><span class="ct">${ok}/${a.length}</span>
   <button class="eye" data-act="vis" aria-label="${st.types[t]?'Esconder':'Mostrar'} ${nm} no mapa">${st.types[t]?'<svg width="18" height="18" viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="#fff"/></svg>':'<svg width="18" height="18" viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z M3 3l18 18" fill="none" stroke="#888" stroke-width="2"/></svg>'}</button>
   <button class="chev" data-act="exp" aria-label="Abrir lista" aria-expanded="${exp}"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M2 5l5 5 5-5" stroke="#000" stroke-width="2.4" fill="none"/></svg></button></div>
-  <div class="items">${f.map(i=>`<div class="it${done.has(i.id)?' ok':''}" data-id="${i.id}"><span class="n" style="background:${COL[t]}">${i.ch===0?'∗':t==='m'?i.n:t==='p'?'!':t==='s'?'•':i.n}</span><span class="t">${esc(i.name)}<small>${esc(i.en!==i.name?i.en+' · ':'')}${esc(AREAS[i.area][2])}</small></span><input type="checkbox" aria-label="Feita" ${done.has(i.id)?'checked':''}></div>`).join('')||'<div class="it"><span class="t"><small>Nada encontrado</small></span></div>'}</div></div>`}).join('');
+  <div class="items">${f.map(i=>`<div class="it${done.has(i.id)?' ok':''}${base(i)?'':solo(i.id)?' solo':' hid'}" data-id="${i.id}"><span class="n" style="background:${COL[t]}">${i.ch===0?'∗':t==='m'?i.n:t==='p'?'!':t==='s'?'•':i.n}</span><span class="t">${esc(i.name)}<small>${esc(i.en!==i.name?i.en+' · ':'')}${esc(AREAS[i.area][2])}</small></span><label class="ck"><input type="checkbox" aria-label="Marcar como feita: ${esc(i.name)}" ${done.has(i.id)?'checked':''}></label></div>`).join('')||'<div class="it"><span class="t"><small>Nada encontrado</small></span></div>'}</div></div>`}).join('');
  $('showDone').checked=st.showDone;$('oldMap').checked=st.old;svg.classList.toggle('old',st.old)}
 const pickCh=e=>{const b=e.target.closest('button');if(!b)return;st.ch=+b.dataset.c;saveLocal();closeCard();render();fit()};
 $('chs').addEventListener('click',pickCh);$('tabs').addEventListener('click',pickCh);
 $('cats').addEventListener('click',e=>{const it=e.target.closest('.it[data-id]');
- if(it){const id=it.dataset.id;if(e.target.matches('input')){toggle(id,true);return}
-  const i=BY[id];if(!st.types[i.t])st.types[i.t]=true;if(done.has(id))st.showDone=true;saveLocal();render();
+ if(it){const id=it.dataset.id;if(e.target.matches('input')){toggle(id,true);return}if(e.target.closest('.ck'))return;
+  const i=BY[id];if(!base(i)){if(solo(id)){unsolo(x=>x===id);saveLocal();closeCard();render();return}st.solo.push(id);saveLocal()}render();
   const p=P[id];v.s=Math.max(v.s,2.6);v.tx=W/2-p[0]*v.s;v.ty=H*.35-p[1]*v.s;apply();closeP();openCard(id);return}
  const c=e.target.closest('.cat'),a=e.target.closest('[data-act]');if(!c||!a)return;const t=c.dataset.t;
- if(a.dataset.act==='exp'){e.stopPropagation();st.exp[t]=!st.exp[t]}else st.types[t]=!st.types[t];saveLocal();render()});
-$('hideAll').onclick=()=>{for(const t of typesOf(st.ch))st.types[t]=false;saveLocal();render()};
-$('showAll').onclick=()=>{for(const t of typesOf(st.ch))st.types[t]=true;saveLocal();render()};
+ if(a.dataset.act==='exp'){e.stopPropagation();st.exp[t]=!st.exp[t]}else{st.types[t]=!st.types[t];unsolo(id=>BY[id]?.t===t&&(BY[id].ch===st.ch||!BY[id].ch))}saveLocal();render()});
+$('hideAll').onclick=()=>{for(const t of typesOf(st.ch))st.types[t]=false;st.solo=[];saveLocal();render()};
+$('showAll').onclick=()=>{for(const t of typesOf(st.ch))st.types[t]=true;st.solo=[];saveLocal();render()};
 $('q').addEventListener('input',renderPanel);
 $('showDone').onchange=e=>{st.showDone=e.target.checked;saveLocal();render()};
 $('oldMap').onchange=e=>{st.old=e.target.checked;saveLocal();render()};
