@@ -93,6 +93,7 @@ main{flex:1;position:relative;overflow:hidden;background:var(--sea);touch-action
 button:focus-visible,input:focus-visible{outline:2px solid var(--main);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .pin.sel>path:first-of-type{stroke:#fff;stroke-width:3;stroke-opacity:1}
+.visits{display:flex;align-items:center;justify-content:center;gap:8px;margin:-2px 10px 10px;font:600 13px Oswald,sans-serif;text-transform:uppercase;letter-spacing:.4px;color:#ddd}.visits[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -100,6 +101,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--main);outline-o
 <div class="scrim" id="scrim"></div>
 <aside id="panel" aria-label="Painel de missões">
  <div class="box"><button class="x" id="closeP" aria-label="Fechar painel">✕</button><div class="st" style="color:#ffd65c;margin-bottom:4px">GTA VI · guia não oficial</div><h1 id="ptitle">Capítulo 1</h1><div class="st" id="pstats">Just Like Paradise | Feitas 0 de 0</div></div>
+ <div class="visits" id="visits" hidden><span>Visitas na página</span><img id="vimg" alt="número de visitas" height="20"></div>
  <nav class="chs" id="chs" role="tablist"></nav>
  <div class="bar"><i id="pbar"></i></div>
  <div class="search"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" stroke="#aaa" stroke-width="2" fill="none"/><path d="M11 11l4 4" stroke="#aaa" stroke-width="2"/></svg><input id="q" type="search" placeholder="Busque missões e locais" aria-label="Buscar missões"></div>
@@ -672,6 +674,8 @@ async function push(){if(!ref)return;if(busy){dirty=true;return}busy=true;try{aw
 
 new ResizeObserver(resize).observe(box);
 render();syncHandle();
+// contador de visitas (só no site público do GitHub)
+if(/github\.io$/.test(location.hostname)){const im=$('vimg');im.onload=()=>{$('visits').hidden=false};im.src='https://hits.sh/juliofolador.github.io/mapa-missoes-gta6.svg?label=visitas&color=ffd65c&labelColor=1b1b1b'}
 }
 
 </script>
